@@ -1,0 +1,3538 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>HTX - Plataforma de Investimento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+  <style>
+    :root {
+      --blue-dark: #0f2460;
+      --blue-mid: #1a3a8f;
+      --blue-bright: #2563eb;
+      --blue-light: #3b82f6;
+      --green-main: #059669;
+      --green-light: #10b981;
+      --gold: #f59e0b;
+      --gold-dark: #d97706;
+      --red: #ef4444;
+      --bg: #eef2ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(15,36,96,0.10);
+      --shadow-lg: 0 10px 40px rgba(15,36,96,0.18);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    body { font-family: var(--font-body); background: linear-gradient(160deg, #0f2460 0%, #1e40af 50%, #1d4ed8 100%); min-height: 100vh; }
+    #app { max-width: 480px; margin: 0 auto; background: var(--bg); min-height: 100vh; position: relative; box-shadow: 0 0 80px rgba(0,0,0,0.4); overflow-x: hidden; }
+    .screen { padding-bottom: 90px; min-height: 100vh; }
+
+    /* ===== HEADER ===== */
+    .header { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 60%, var(--blue-bright) 100%); padding: 1rem 1.25rem 1.25rem; color: white; position: relative; overflow: hidden; }
+    .header::before { content:''; position:absolute; top:-60px; right:-60px; width:220px; height:220px; border-radius:50%; background: radial-gradient(circle, rgba(255,255,255,0.07) 0%, transparent 70%); pointer-events:none; }
+    .header-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:.75rem; }
+    .logo { display:flex; align-items:center; gap:.6rem; cursor:pointer; }
+    .logo-icon { width:44px; height:44px; background: linear-gradient(135deg,#1e3a8a,#3b82f6); border-radius:12px; display:flex; align-items:center; justify-content:center; box-shadow: 0 4px 12px rgba(59,130,246,0.4); }
+    .logo-text { font-family: var(--font-head); font-size:1.6rem; font-weight:900; letter-spacing:2px; }
+    .header-bottom { display:flex; justify-content:space-between; align-items:center; }
+    .user-greeting { font-size:.9rem; opacity:.8; font-family: var(--font-body); }
+    .user-phone { font-size:1rem; font-weight:700; font-family: var(--font-head); }
+    .vip-badge { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); padding:.35rem .85rem; border-radius:20px; font-size:.8rem; font-weight:700; color:#78350f; display:flex; align-items:center; gap:.3rem; box-shadow: 0 3px 10px rgba(245,158,11,0.35); font-family: var(--font-head); }
+
+    /* ===== BALANCE ===== */
+    .balance-card { background: linear-gradient(135deg, var(--green-main) 0%, #047857 100%); border-radius: var(--radius); padding: 1.5rem; margin: 1rem; color: white; position: relative; overflow: hidden; box-shadow: 0 8px 30px rgba(5,150,105,0.3); }
+    .balance-card::after { content:''; position:absolute; top:-40%; right:-10%; width:300px; height:300px; background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 60%); pointer-events:none; }
+    .balance-row { display:flex; justify-content:space-between; align-items:flex-end; position:relative; z-index:1; }
+    .balance-label { font-size:.78rem; opacity:.85; margin-bottom:.25rem; font-family: var(--font-body); }
+    .balance-amount { font-family: var(--font-head); font-size:2rem; font-weight:800; line-height:1; }
+    .balance-sub { font-family: var(--font-head); font-size:1.2rem; font-weight:700; }
+
+    /* ===== ACTION GRID ===== */
+    .action-grid { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin:0 1rem 1rem; }
+    .action-btn { background: var(--card); border-radius: var(--radius-sm); padding: 1rem; display:flex; align-items:center; gap:.75rem; box-shadow: var(--shadow); border:none; cursor:pointer; transition: transform .15s, box-shadow .15s; font-family: var(--font-body); width:100%; }
+    .action-btn:active { transform:scale(0.97); box-shadow:none; }
+    .action-icon { width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; color:white; flex-shrink:0; }
+    .action-label { font-size:.9rem; font-weight:600; color:var(--text); text-align:left; font-family: var(--font-body); }
+
+    /* ===== CARDS ===== */
+    .section-card { background: var(--card); border-radius: var(--radius); padding: 1.25rem; margin: 0 1rem 1rem; box-shadow: var(--shadow); }
+    .section-title { font-family: var(--font-head); font-size:1rem; font-weight:700; color:var(--text); margin-bottom:1rem; display:flex; align-items:center; gap:.4rem; }
+
+    /* ===== BUTTONS ===== */
+    .btn-primary { background: linear-gradient(135deg, var(--blue-light) 0%, var(--blue-bright) 100%); color:white; padding:.9rem; border-radius: var(--radius-sm); border:none; font-weight:700; font-family: var(--font-head); width:100%; cursor:pointer; font-size:.92rem; transition: all .2s; box-shadow: 0 4px 14px rgba(59,130,246,0.35); letter-spacing:.5px; }
+    .btn-primary:active { transform:translateY(2px); box-shadow:none; }
+    .btn-primary:disabled { opacity:0.55; cursor:not-allowed; }
+    .btn-secondary { background:#f1f5f9; color:var(--text); padding:.9rem; border-radius: var(--radius-sm); border:none; font-weight:600; font-family: var(--font-body); width:100%; cursor:pointer; font-size:.95rem; margin-top:.5rem; transition:.2s; }
+    .btn-green { background: linear-gradient(135deg, var(--green-light) 0%, var(--green-main) 100%); color:white; padding:.9rem; border-radius: var(--radius-sm); border:none; font-weight:700; font-family: var(--font-head); width:100%; cursor:pointer; font-size:.92rem; box-shadow: 0 4px 14px rgba(16,185,129,0.3); letter-spacing:.5px; }
+    .btn-green:disabled { opacity:0.55; cursor:not-allowed; }
+    .btn-done { text-align:center; padding:.9rem; background:#f0fdf4; border-radius: var(--radius-sm); color:var(--green-main); font-weight:700; font-family: var(--font-head); }
+
+    /* ===== NAV ===== */
+    .bottom-nav { position:fixed; bottom:0; left:50%; transform:translateX(-50%); max-width:480px; width:100%; background:white; border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(5,1fr); padding:.4rem 0 .6rem; box-shadow: 0 -4px 20px rgba(0,0,0,0.08); z-index:200; }
+    .nav-item { display:flex; flex-direction:column; align-items:center; gap:.2rem; color:var(--text-muted); font-size:.68rem; font-weight:500; cursor:pointer; border:none; background:none; padding:.4rem; font-family: var(--font-body); transition:.2s; position:relative; }
+    .nav-item.active { color:var(--blue-bright); }
+    .nav-item.active .nav-icon { background: linear-gradient(135deg,#eff6ff,#dbeafe); }
+    .nav-icon { width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; transition:.2s; }
+
+    /* ===== FLOATING ===== */
+    .floating-buttons { position:fixed; right:1rem; bottom:100px; display:flex; flex-direction:column; gap:.75rem; z-index:150; }
+    .float-btn { width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; border:none; cursor:pointer; font-size:1.4rem; box-shadow:0 4px 16px rgba(0,0,0,0.25); transition:.2s; }
+    .float-btn:active { transform:scale(0.92); }
+    .float-tg { background:linear-gradient(135deg,#0088cc,#006699); }
+    .float-wa { background:linear-gradient(135deg,#25d366,#128c7e); }
+
+    /* ===== MODALS ===== */
+    .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.55); display:flex; align-items:flex-end; justify-content:center; z-index:500; animation: fadeIn .2s; }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    .modal-sheet { background:white; border-radius:24px 24px 0 0; padding:1.5rem 1.5rem 2rem; width:100%; max-width:480px; max-height:92vh; overflow-y:auto; animation: slideUp .3s cubic-bezier(.32,1,.23,1); }
+    @keyframes slideUp { from{transform:translateY(60px);opacity:0} to{transform:translateY(0);opacity:1} }
+    .modal-handle { width:40px; height:4px; background:#e2e8f0; border-radius:2px; margin:0 auto 1.25rem; }
+    .modal-title { font-family: var(--font-head); font-size:1.25rem; font-weight:800; color:var(--text); margin-bottom:.2rem; }
+    .modal-sub { font-size:.85rem; color:var(--text-muted); margin-bottom:1.25rem; }
+
+    /* ===== INPUTS ===== */
+    .input-wrap { margin-bottom:.9rem; }
+    .input-label { font-size:.82rem; font-weight:600; color:var(--text); margin-bottom:.4rem; display:block; font-family: var(--font-body); }
+    .input-field { width:100%; padding:.85rem 1rem; border:2px solid var(--border); border-radius: var(--radius-sm); font-size:1rem; font-family: var(--font-body); color:var(--text); transition:.2s; background:white; }
+    .input-field:focus { outline:none; border-color:var(--blue-light); box-shadow:0 0 0 3px rgba(59,130,246,0.1); }
+    .input-prefix { display:flex; align-items:center; border:2px solid var(--border); border-radius: var(--radius-sm); overflow:hidden; transition:.2s; }
+    .input-prefix:focus-within { border-color:var(--blue-light); box-shadow:0 0 0 3px rgba(59,130,246,0.1); }
+    .input-prefix span { background:#f8fafc; padding:.85rem 1rem; font-weight:600; color:var(--text-muted); border-right:2px solid var(--border); font-size:.88rem; white-space:nowrap; }
+    .input-prefix input { flex:1; padding:.85rem 1rem; border:none; font-size:1rem; font-family: var(--font-body); color:var(--text); background:white; }
+    .input-prefix input:focus { outline:none; }
+    .pass-wrap { position:relative; }
+    .pass-wrap .input-field { padding-right:3rem; }
+    .pass-toggle { position:absolute; right:.75rem; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:.95rem; padding:.25rem; }
+
+    /* ===== INFO BOXES ===== */
+    .info-box { background:#fef3c7; border-radius: var(--radius-sm); padding:.85rem 1rem; margin-bottom:1rem; display:flex; gap:.5rem; align-items:flex-start; }
+    .info-box i { color:#d97706; margin-top:.1rem; flex-shrink:0; }
+    .info-box p, .info-box div { font-size:.82rem; color:#92400e; line-height:1.5; }
+    .info-box.blue { background:#eff6ff; }
+    .info-box.blue i { color:var(--blue-bright); }
+    .info-box.blue p, .info-box.blue div { color:#1e3a8a; }
+    .info-box.green { background:#f0fdf4; }
+    .info-box.green i { color:var(--green-main); }
+    .info-box.green p, .info-box.green div { color:#065f46; }
+    .info-box.red { background:#fef2f2; }
+    .info-box.red i { color:var(--red); }
+    .info-box.red p, .info-box.red div { color:#991b1b; }
+
+    /* ===== QUICK AMOUNTS ===== */
+    .quick-amounts { display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; margin-bottom:1rem; }
+    .quick-amt { background:#f1f5f9; border:2px solid transparent; border-radius:10px; padding:.5rem .25rem; text-align:center; font-size:.82rem; font-weight:600; color:var(--text-muted); cursor:pointer; transition:.2s; font-family: var(--font-body); }
+    .quick-amt.selected, .quick-amt:hover { background:#eff6ff; border-color:var(--blue-light); color:var(--blue-bright); }
+
+    /* ===== REFERRAL ===== */
+    .referral-card { background:linear-gradient(135deg,var(--gold),var(--gold-dark)); border-radius: var(--radius); padding:1.5rem; color:white; margin:0 1rem 1rem; }
+    .referral-code-row { display:flex; justify-content:space-between; align-items:center; margin-top:.75rem; }
+    .referral-code { font-family: var(--font-head); font-size:1.75rem; font-weight:900; letter-spacing:4px; }
+    .copy-btn { background:white; color:var(--gold-dark); border:none; border-radius:10px; padding:.6rem 1.1rem; font-weight:700; cursor:pointer; font-family: var(--font-head); font-size:.85rem; display:flex; align-items:center; gap:.4rem; }
+
+    /* ===== STATS ===== */
+    .stats-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:.75rem; }
+    .stat-box { background:white; border-radius: var(--radius-sm); padding:1rem; text-align:center; box-shadow:var(--shadow); }
+    .stat-val { font-family: var(--font-head); font-size:1.4rem; font-weight:800; }
+    .stat-lbl { font-size:.73rem; color:var(--text-muted); margin-top:.2rem; }
+
+    /* ===== TEAM ===== */
+    .team-member { background:white; border-radius: var(--radius-sm); padding:.9rem 1rem; margin-bottom:.6rem; display:flex; justify-content:space-between; align-items:center; box-shadow:var(--shadow); }
+    .member-avatar { width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,var(--blue-light),var(--blue-bright)); display:flex; align-items:center; justify-content:center; color:white; font-weight:800; font-size:1rem; margin-right:.75rem; flex-shrink:0; font-family: var(--font-head); }
+
+    /* ===== TRANSACTIONS ===== */
+    .tx-item { display:flex; justify-content:space-between; align-items:center; padding:.9rem 0; border-bottom:1px solid #f1f5f9; }
+    .tx-item:last-child { border-bottom:none; }
+    .tx-icon { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1rem; margin-right:.75rem; flex-shrink:0; }
+    .tx-desc { font-size:.88rem; font-weight:600; color:var(--text); }
+    .tx-date { font-size:.73rem; color:var(--text-muted); margin-top:.15rem; }
+    .tx-amount { font-family: var(--font-head); font-size:.95rem; font-weight:800; }
+    .tx-amount.pos { color:var(--green-light); }
+    .tx-amount.neg { color:var(--red); }
+    .tx-status { font-size:.7rem; margin-top:.2rem; }
+    .tx-status.pending { color:var(--gold-dark); }
+    .tx-status.rejected { color:var(--red); }
+
+    /* ===== PROFILE ===== */
+    .profile-avatar { width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg,var(--blue-light),var(--blue-dark)); display:flex; align-items:center; justify-content:center; color:white; font-size:2rem; font-weight:800; font-family: var(--font-head); }
+    .menu-item { display:flex; align-items:center; justify-content:space-between; padding:.9rem 0; border-bottom:1px solid #f1f5f9; cursor:pointer; }
+    .menu-item:last-child { border-bottom:none; }
+    .menu-icon { width:36px; height:36px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:.95rem; margin-right:.75rem; flex-shrink:0; }
+
+    /* ===== AUTH ===== */
+    .auth-bg { background: linear-gradient(160deg, #0f2460, #1e40af); min-height:100vh; padding:2rem 1.5rem; display:flex; align-items:center; justify-content:center; }
+    .auth-inner-card { background:white; border-radius:24px; padding:2rem 1.75rem; width:100%; max-width:420px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .auth-logo-area { text-align:center; padding:1.5rem 0 2rem; }
+    .auth-logo-icon { width:72px; height:72px; border-radius:20px; background:linear-gradient(135deg,var(--blue-dark),var(--blue-light)); display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; box-shadow:0 8px 24px rgba(37,99,235,0.35); }
+    .auth-title { font-family: var(--font-head); font-size:2.5rem; font-weight:900; background:linear-gradient(135deg,var(--blue-dark),var(--blue-bright)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; letter-spacing:2px; }
+    .auth-sub { color:var(--text-muted); font-size:.88rem; margin-top:.4rem; }
+    .auth-tabs { display:grid; grid-template-columns:1fr 1fr; background:#f1f5f9; border-radius: var(--radius-sm); padding:.25rem; margin-bottom:1.5rem; }
+    .tab-btn { border:none; background:transparent; border-radius:10px; padding:.7rem; font-family: var(--font-head); font-size:.9rem; font-weight:700; color:var(--text-muted); cursor:pointer; transition:.2s; letter-spacing:.5px; }
+    .tab-btn.active { background:white; color:var(--blue-bright); box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+
+    /* ===== PAGE HEADER ===== */
+    .page-header { padding:1rem 1rem .5rem; }
+    .page-title { font-family: var(--font-head); font-size:1.3rem; font-weight:800; color:var(--text); }
+    .page-sub { font-size:.83rem; color:var(--text-muted); margin-top:.15rem; }
+
+    /* ===== EMPTY ===== */
+    .empty-state { text-align:center; padding:3rem 1rem; }
+    .empty-icon { font-size:3rem; color:#cbd5e1; margin-bottom:.75rem; }
+    .empty-text { color:var(--text-muted); font-size:.92rem; }
+
+    /* ===== MISC ===== */
+    .divider { height:1px; background:var(--border); margin:.75rem 0; }
+    .flex-center { display:flex; align-items:center; justify-content:center; }
+    .flex-between { display:flex; align-items:center; justify-content:space-between; }
+    .fw-700 { font-weight:700; }
+    .fw-800 { font-weight:800; }
+    .text-green { color:var(--green-light); }
+    .text-red { color:var(--red); }
+    .text-blue { color:var(--blue-bright); }
+    .text-gold { color:var(--gold-dark); }
+
+    /* ===== SPINNER ===== */
+    .spinner { display:inline-block; width:18px; height:18px; border:2px solid rgba(255,255,255,0.4); border-top-color:white; border-radius:50%; animation: spin .6s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===== TOAST ===== */
+    .toast { position:fixed; top:1rem; left:50%; transform:translateX(-50%) translateY(-100px); background:#1e293b; color:white; padding:.75rem 1.5rem; border-radius:50px; font-size:.88rem; font-weight:600; z-index:999; transition: transform .35s cubic-bezier(.32,1,.23,1); white-space:nowrap; max-width:90vw; display:flex; align-items:center; gap:.5rem; box-shadow:0 8px 24px rgba(0,0,0,0.25); font-family: var(--font-body); }
+    .toast.show { transform:translateX(-50%) translateY(0); }
+    .toast.success { background:var(--green-main); }
+    .toast.error { background:var(--red); }
+    .toast.info { background:var(--blue-bright); }
+
+    /* ===== VIP CARDS ===== */
+    .vip-card { margin:0 1rem .9rem; border-radius:20px; overflow:hidden; box-shadow:0 6px 24px rgba(0,0,0,0.13); background:white; border:2px solid transparent; transition: border-color .2s; }
+    .vip-card.owned { border-color: var(--green-light); }
+    .vip-card-img { position:relative; height:155px; overflow:hidden; background:#f1f5f9; }
+    .vip-card-img img { width:100%; height:100%; object-fit:cover; }
+    .vip-card-img .emoji-fallback { display:none; width:100%;height:100%;align-items:center;justify-content:center;font-size:4rem;background:linear-gradient(135deg,#f1f5f9,#e2e8f0); }
+    .vip-badge-overlay { position:absolute; top:.7rem; right:.7rem; color:white; padding:.3rem .8rem; border-radius:20px; font-size:.75rem; font-weight:800; font-family: var(--font-head); }
+    .vip-card-gradient { position:absolute; bottom:0; left:0; right:0; height:70px; background:linear-gradient(to top,rgba(0,0,0,0.65),transparent); }
+    .vip-card-name { position:absolute; bottom:.75rem; left:1rem; color:white; font-family: var(--font-head); font-size:1.1rem; font-weight:900; }
+    .vip-card-body { padding:1rem; }
+    .vip-stats { display:grid; grid-template-columns:1fr 1fr 1fr; gap:.5rem; margin-bottom:.9rem; }
+    .vip-stat { background:#f8fafc; border-radius:12px; padding:.65rem; text-align:center; }
+
+    /* ===== SECURITY INDICATOR ===== */
+    .security-badge { display:inline-flex; align-items:center; gap:.3rem; background:#f0fdf4; color:#065f46; padding:.3rem .8rem; border-radius:20px; font-size:.72rem; font-weight:700; border:1px solid #bbf7d0; font-family: var(--font-body); }
+
+    /* ===== WITHDRAW PREVIEW ===== */
+    .withdraw-preview { background:#f0fdf4; padding:.9rem 1rem; border-radius:12px; margin:1rem 0; border:1px solid #bbf7d0; }
+    .withdraw-preview .row { display:flex; justify-content:space-between; padding:.2rem 0; font-size:.88rem; }
+    .withdraw-preview .row.total { font-weight:800; font-size:.95rem; border-top:1px solid #bbf7d0; margin-top:.4rem; padding-top:.5rem; }
+
+    /* ===== ADMIN PANEL ===== */
+    .admin-overlay-bg { position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:900; display:flex; align-items:flex-start; justify-content:center; overflow-y:auto; }
+    .admin-panel { background:#0f172a; width:100%; max-width:480px; min-height:100vh; color:white; padding-bottom:2rem; }
+    .admin-header { background:linear-gradient(135deg,#1e1b4b,#312e81,#4338ca); padding:1.25rem; position:sticky; top:0; z-index:10; }
+    .admin-header-top { display:flex; justify-content:space-between; align-items:center; }
+    .admin-title { font-family: var(--font-head); font-size:1.1rem; font-weight:800; }
+    .admin-badge-role { background:rgba(255,255,255,0.15); padding:.2rem .6rem; border-radius:20px; font-size:.7rem; font-weight:700; margin-left:.5rem; }
+    .admin-close-btn { background:rgba(255,255,255,0.1); border:none; color:white; width:36px; height:36px; border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:1rem; }
+    .admin-nav { display:flex; gap:.5rem; margin-top:1rem; overflow-x:auto; padding-bottom:.25rem; scrollbar-width:none; }
+    .admin-nav::-webkit-scrollbar { display:none; }
+    .admin-nav-btn { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:.45rem .9rem; font-size:.8rem; font-weight:600; cursor:pointer; white-space:nowrap; color:white; font-family: var(--font-body); transition:.15s; }
+    .admin-nav-btn.active { background:linear-gradient(135deg,#4f46e5,#6366f1); border-color:transparent; }
+    .admin-section { padding:1rem; }
+    .admin-card { background:#1e293b; border-radius:16px; padding:1.25rem; margin-bottom:.75rem; border:1px solid rgba(255,255,255,0.06); }
+    .admin-card-title { font-family: var(--font-head); font-size:.78rem; font-weight:700; color:rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:.8px; margin-bottom:1rem; display:flex; align-items:center; gap:.5rem; }
+    .admin-input, .admin-select { width:100%; background:#0f172a; border:1.5px solid rgba(255,255,255,0.1); border-radius:10px; padding:.75rem 1rem; color:white; margin-bottom:.75rem; font-family: var(--font-body); font-size:.9rem; }
+    .admin-input:focus, .admin-select:focus { outline:none; border-color:#6366f1; }
+    .admin-select option { background:#1e293b; }
+    .admin-btn { width:100%; border:none; border-radius:10px; padding:.85rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:.5rem; transition: transform .1s, opacity .2s; font-family: var(--font-head); font-size:.88rem; letter-spacing:.5px; color:white; }
+    .admin-btn:active { transform:translateY(1px); }
+    .admin-btn:disabled { opacity:.5; cursor:not-allowed; }
+    .admin-btn.purple { background:linear-gradient(135deg,#4f46e5,#6366f1); }
+    .admin-btn.green { background:linear-gradient(135deg,#059669,#10b981); }
+    .admin-btn.red { background:linear-gradient(135deg,#dc2626,#ef4444); }
+    .admin-btn.gold { background:linear-gradient(135deg,#d97706,#f59e0b); color:#78350f; }
+    .admin-btn.sm { padding:.5rem .85rem; font-size:.78rem; width:auto; }
+    .admin-label { font-size:.75rem; color:rgba(255,255,255,0.5); display:block; margin-bottom:.4rem; }
+    .admin-user-row { background:#0f172a; border-radius:12px; padding:.85rem 1rem; margin-bottom:.5rem; border:1px solid rgba(255,255,255,0.05); display:flex; justify-content:space-between; align-items:center; cursor:pointer; transition: border-color .15s; }
+    .admin-user-row:hover { border-color:rgba(99,102,241,0.4); }
+    .admin-user-name { font-weight:700; font-size:.9rem; font-family: var(--font-head); }
+    .admin-user-phone { font-size:.73rem; color:rgba(255,255,255,0.4); margin-top:.15rem; }
+    .admin-user-bal { font-family: var(--font-head); font-size:.92rem; font-weight:800; color:#10b981; }
+    .admin-divider { height:1px; background:rgba(255,255,255,0.08); margin:.75rem 0; }
+    .admin-tx-row { display:flex; justify-content:space-between; padding:.5rem 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:.8rem; gap:.5rem; }
+    .admin-tx-row:last-child { border-bottom:none; }
+    .admin-empty { text-align:center; padding:2rem; color:rgba(255,255,255,0.35); font-size:.88rem; }
+    .admin-pill { background:rgba(245,158,11,0.2); color:#f59e0b; padding:.2rem .6rem; border-radius:20px; font-size:.7rem; }
+    .admin-pill.green { background:rgba(16,185,129,0.2); color:#10b981; }
+    .admin-pill.red { background:rgba(239,68,68,0.2); color:#f87171; }
+    .admin-stat-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:.65rem; }
+    .admin-stat { background:#0f172a; border-radius:12px; padding:.9rem; text-align:center; border:1px solid rgba(255,255,255,0.06); }
+    .admin-stat-val { font-family: var(--font-head); font-size:1.2rem; font-weight:800; color:#6366f1; }
+    .admin-stat-lbl { font-size:.7rem; color:rgba(255,255,255,0.4); margin-top:.2rem; }
+    .vip-editable-table { width:100%; border-collapse:collapse; font-size:.75rem; }
+    .vip-editable-table th, .vip-editable-table td { padding:.55rem .35rem; border-bottom:1px solid rgba(255,255,255,0.07); text-align:left; vertical-align:middle; }
+    .vip-editable-table th { color:rgba(255,255,255,0.45); font-weight:600; font-family: var(--font-head); font-size:.7rem; letter-spacing:.5px; text-transform:uppercase; }
+    .vip-editable-table input { background:#0f172a; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:.3rem .5rem; width:100%; color:white; font-size:.75rem; font-family: var(--font-body); }
+    .admin-recarga-row { border-bottom:1px solid rgba(255,255,255,0.07); padding:.9rem 0; }
+    .admin-recarga-row:last-child { border-bottom:none; }
+
+    /* ===== SECURITY IMPROVEMENTS ===== */
+    .session-indicator { position:fixed; top:0; left:50%; transform:translateX(-50%); max-width:480px; width:100%; background:rgba(5,150,105,0.95); color:white; font-size:.7rem; padding:.25rem .75rem; text-align:center; z-index:300; font-family: var(--font-body); }
+    .blocked-banner { background:#fef2f2; border:1px solid #fecaca; border-radius:12px; padding:.85rem 1rem; margin:0 1rem 1rem; display:flex; gap:.5rem; align-items:center; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (min-width: 640px) {
+      #app { max-width: 640px; }
+      .bottom-nav { max-width: 640px; }
+      .modal-sheet { border-radius:24px; max-width:480px; margin-bottom:2rem; }
+      .modal-overlay { align-items:center; }
+      .admin-panel { max-width: 640px; }
+      .action-grid { grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0 1.25rem 1.25rem; }
+      .action-btn { flex-direction: column; align-items: center; text-align: center; padding: 1.1rem .75rem; gap: .5rem; }
+      .action-label { text-align: center; font-size: .82rem; }
+      .balance-card { margin: 1.25rem; }
+      .section-card { margin: 0 1.25rem 1.25rem; padding: 1.5rem; }
+      .stats-grid { gap: 1rem; }
+      .floating-buttons { right: calc(50% - 320px + 1rem); }
+    }
+
+    @media (min-width: 1024px) {
+      body { display:flex; justify-content:center; align-items:flex-start; padding:2rem; min-height:100vh; }
+      #app { max-width:1100px; display:grid; grid-template-columns:260px 1fr; border-radius:24px; overflow:hidden; }
+      .bottom-nav { position:sticky; top:0; height:100vh; width:260px; flex-direction:column; justify-content:flex-start; align-items:stretch; transform:none; left:0; border-right:1px solid var(--border); border-top:none; grid-template-columns:1fr; padding:1rem 0; overflow-y:auto; }
+      .screen { grid-column:2; }
+      .bottom-nav::before { content:'HTX'; font-family:var(--font-head); font-size:1.6rem; font-weight:900; padding:.75rem 1rem 1.25rem; display:block; color:var(--blue-dark); letter-spacing:2px; }
+      .nav-item { flex-direction:row; justify-content:flex-start; gap:.85rem; padding:.65rem 1rem; border-radius:0; font-size:.88rem; }
+      .nav-item.active { background:#eff6ff; }
+      .floating-buttons { right:2.5rem; bottom:2rem; }
+      .admin-panel { max-width:100%; }
+      .action-grid { grid-template-columns:repeat(4,1fr); margin:0 2rem 1.5rem; gap:1rem; }
+      .balance-card { margin:1.25rem 2rem; padding:2rem; }
+      .section-card { margin:0 2rem 1.25rem; padding:1.75rem; }
+      .referral-card { margin:0 2rem 1.25rem; }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>
+    /*
+    =====================================================================
+    TABELAS SUPABASE NECESSÁRIAS (executar no SQL Editor do Supabase)
+    =====================================================================
+
+    -- Configurações da plataforma
+    CREATE TABLE IF NOT EXISTS platform_config (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL,
+      updated_at TIMESTAMPTZ DEFAULT now()
+    );
+    ALTER TABLE platform_config ENABLE ROW LEVEL SECURITY;
+    CREATE POLICY "admins_all" ON platform_config FOR ALL USING (true) WITH CHECK (true);
+
+    -- Planos VIP
+    CREATE TABLE IF NOT EXISTS vip_plans (
+      level INT PRIMARY KEY,
+      name TEXT NOT NULL,
+      daily_profit NUMERIC NOT NULL DEFAULT 0,
+      unlock_cost NUMERIC NOT NULL DEFAULT 0,
+      emoji TEXT DEFAULT '⭐',
+      days INT DEFAULT 30,
+      rate TEXT,
+      color TEXT DEFAULT '#3b82f6',
+      image TEXT DEFAULT '',
+      updated_at TIMESTAMPTZ DEFAULT now()
+    );
+    ALTER TABLE vip_plans ENABLE ROW LEVEL SECURITY;
+    CREATE POLICY "anyone_read_vip" ON vip_plans FOR SELECT USING (true);
+    CREATE POLICY "admins_write_vip" ON vip_plans FOR ALL USING (true) WITH CHECK (true);
+
+    -- Administradores
+    CREATE TABLE IF NOT EXISTS admins (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      name TEXT NOT NULL,
+      phone TEXT NOT NULL UNIQUE,
+      password_hash TEXT NOT NULL,
+      role TEXT NOT NULL DEFAULT 'admin',
+      is_active BOOLEAN DEFAULT true,
+      created_at TIMESTAMPTZ DEFAULT now(),
+      last_login_at TIMESTAMPTZ
+    );
+    ALTER TABLE admins ENABLE ROW LEVEL SECURITY;
+    CREATE POLICY "admins_all" ON admins FOR ALL USING (true) WITH CHECK (true);
+
+    -- Logs de auditoria
+    CREATE TABLE IF NOT EXISTS audit_logs (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      admin_id UUID REFERENCES admins(id) ON DELETE SET NULL,
+      user_id UUID REFERENCES profiles(id) ON DELETE SET NULL,
+      action TEXT NOT NULL,
+      details JSONB DEFAULT '{}',
+      created_at TIMESTAMPTZ DEFAULT now()
+    );
+    ALTER TABLE audit_logs ENABLE ROW LEVEL SECURITY;
+    CREATE POLICY "admins_all" ON audit_logs FOR ALL USING (true) WITH CHECK (true);
+
+    -- Activar Realtime para as 4 novas tabelas:
+    -- Supabase Dashboard → Database → Replication → adicionar:
+    -- platform_config, vip_plans, admins, audit_logs
+    =====================================================================
+    */
+    const SUPABASE_URL = 'https://dljripocnyxputdykjha.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRsanJpcG9jbnl4cHV0ZHlramhhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2MTQ0MzgsImV4cCI6MjA5NjE5MDQzOH0.uM9IoRROeOFADf0AusFppW-dhfWoVLOTTJ4uRCLk-yw';
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, storage: localStorage, storageKey: 'htx_sb_session' }
+    });
+    window.htxDB = db;
+    window.phoneToEmail = (phone) => `${String(phone).replace(/\D/g,'')}@htx.local`;
+
+    // =========================================================
+    // FASE 2 — Sincronização com o banco de dados (Supabase)
+    // Espelha balance/total_profit/vip_level no perfil e regista
+    // depósitos + transacções como fonte de verdade.
+    // =========================================================
+    const TX_TYPE_MAP = { recharge: 'deposit', deposit: 'deposit', withdraw: 'withdraw', profit: 'profit', invest: 'investment', investment: 'investment', bonus: 'referral_bonus', adjust: 'adjustment' };
+    const STATUS_MAP  = { pending: 'pending', completed: 'completed', approved: 'approved', rejected: 'rejected', paid: 'completed' };
+
+    async function pushProfile(user) {
+      if (!user || !user.id) return;
+      try {
+        await db.from('profiles').update({
+          balance: Number(user.balance) || 0,
+          total_profit: Number(user.totalProfit) || 0,
+          vip_level: user.vipLevel || 0,
+          recharge_total: Number(user.rechargeTotal) || 0,
+          first_deposit_done: !!user.firstDepositDone,
+          last_withdraw_at: user.lastWithdrawTs || null,
+          last_collect_at: user.lastCollectDate || null,
+          vip_activated_at: user.vipActivatedAt || null
+        }).eq('id', user.id);
+      } catch(e) { console.warn('pushProfile', e); }
+    }
+
+    async function recordTransaction(userId, tx) {
+      if (!userId || !tx) return null;
+      try {
+        const { data, error } = await db.from('transactions').insert({
+          user_id: userId,
+          type: TX_TYPE_MAP[tx.type] || 'adjustment',
+          amount: Number(tx.amount) || 0,
+          description: tx.desc || tx.description || '',
+          status: STATUS_MAP[tx.status] || 'completed',
+          related_id: tx.relatedId || null
+        }).select().single();
+        if (error) throw error;
+        return data;
+      } catch(e) { console.warn('recordTransaction', e); return null; }
+    }
+
+    async function uploadProof(userId, file) {
+      const ext = (file.name.split('.').pop() || 'bin').toLowerCase();
+      const path = `${userId}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+      const { error } = await db.storage.from('deposit-proofs').upload(path, file, { contentType: file.type, upsert: false });
+      if (error) throw error;
+      const { data } = db.storage.from('deposit-proofs').getPublicUrl(path);
+      return data.publicUrl;
+    }
+
+    async function submitDeposit(userId, amount, file) {
+      const proofUrl = await uploadProof(userId, file);
+      const { data, error } = await db.from('deposits').insert({
+        user_id: userId,
+        amount: Number(amount),
+        method: 'e-Mola',
+        proof_url: proofUrl,
+        status: 'pending'
+      }).select().single();
+      if (error) throw error;
+      // Regista transacção pendente associada
+      await db.from('transactions').insert({
+        user_id: userId, type: 'deposit', amount: Number(amount),
+        description: `Recarga e-Mola — Aguarda verificação`,
+        status: 'pending', related_id: data.id
+      });
+      return data;
+    }
+
+    async function hydrateUser(user) {
+      if (!user || !user.id) return user;
+      try {
+        const [{ data: prof }, { data: txs }] = await Promise.all([
+          db.from('profiles').select('*').eq('id', user.id).maybeSingle(),
+          db.from('transactions').select('*').eq('user_id', user.id).order('created_at', { ascending: false }).limit(50)
+        ]);
+        if (prof) {
+          user.balance = Number(prof.balance) || 0;
+          user.totalProfit = Number(prof.total_profit) || 0;
+          user.vipLevel = prof.vip_level || 0;
+          user.rechargeTotal = Number(prof.recharge_total) || 0;
+          user.firstDepositDone = !!prof.first_deposit_done;
+          user.vipActivatedAt = prof.vip_activated_at;
+          user.lastWithdrawTs = prof.last_withdraw_at;
+          user.lastCollectDate = prof.last_collect_at;
+          user.referralCode = prof.referral_code || user.referralCode;
+          user.isBlocked = !!prof.is_blocked;
+          user.name = prof.name || user.name;
+        }
+        if (Array.isArray(txs)) {
+          user.transactions = txs.map(t => ({
+            id: t.id,
+            type: t.type === 'deposit' ? 'recharge' : (t.type === 'investment' ? 'invest' : (t.type === 'referral_bonus' ? 'bonus' : t.type)),
+            desc: t.description || '',
+            amount: Number(t.amount) || 0,
+            status: t.status,
+            pending: t.status === 'pending',
+            date: t.created_at,
+            pedidoId: t.related_id
+          }));
+        }
+      } catch(e) { console.warn('hydrateUser', e); }
+      return user;
+    }
+
+    async function submitWithdrawDb(userId, gross, discountPct, discountAmount, net, payoutPhone) {
+      const { data, error } = await db.from('withdrawals').insert({
+        user_id: userId, gross_amount: gross, discount_pct: discountPct,
+        discount_amount: discountAmount, net_amount: net,
+        payout_phone: payoutPhone, status: 'pending'
+      }).select().single();
+      if (error) throw error;
+      await db.from('transactions').insert({
+        user_id: userId, type: 'withdraw', amount: -gross,
+        description: `Levantamento M-Pesa — taxa ${discountPct}% (líquido MZN ${net})`,
+        status: 'pending', related_id: data.id
+      });
+      return data;
+    }
+
+    async function recordReferral(referrerId, referredId) {
+      if (!referrerId || !referredId) return;
+      try {
+        await db.from('referrals').insert({ referrer_id: referrerId, referred_id: referredId, level: 1, bonus_total: 0 });
+      } catch(e) { console.warn('recordReferral', e); }
+    }
+
+    // Admin queries (RLS allows admins to view all)
+    async function adminListDeposits() {
+      const { data } = await db.from('deposits').select('*, profiles!inner(name, phone)').order('created_at', { ascending: false }).limit(200);
+      return data || [];
+    }
+    async function adminListWithdrawals() {
+      const { data } = await db.from('withdrawals').select('*, profiles!inner(name, phone)').eq('status','pending').order('created_at', { ascending: false }).limit(200);
+      return data || [];
+    }
+    async function adminListUsers() {
+      const { data } = await db.from('profiles').select('*').order('created_at', { ascending: false }).limit(500);
+      return data || [];
+    }
+    // Admin RPCs (SECURITY DEFINER, checked server-side)
+    const adminApproveDeposit  = (id) => db.rpc('admin_approve_deposit',  { _deposit_id: id });
+    const adminRejectDeposit   = (id) => db.rpc('admin_reject_deposit',   { _deposit_id: id });
+    const adminPayWithdrawal   = (id) => db.rpc('admin_pay_withdrawal',   { _w_id: id });
+    const adminRejectWithdrawal= (id) => db.rpc('admin_reject_withdrawal',{ _w_id: id });
+    const _sbSetVipLevel       = (uid, lvl) => db.rpc('admin_set_vip_level', { _user_id: uid, _level: lvl });
+
+    window.htxSync = {
+      pushProfile, recordTransaction, uploadProof, submitDeposit, hydrateUser,
+      submitWithdrawDb, recordReferral,
+      adminListDeposits, adminListWithdrawals, adminListUsers,
+      adminApproveDeposit, adminRejectDeposit, adminPayWithdrawal, adminRejectWithdrawal,
+      adminSetVipLevel: _sbSetVipLevel
+    };
+
+    // =================================================================
+    // SUPABASE REALTIME — subscrições em tempo real
+    // =================================================================
+    window.htxRealtime = (() => {
+      // Canal activo do utilizador (subscrito quando há sessão)
+      let _userChannel = null;
+      // Canal activo do admin (subscrito quando o painel admin está aberto)
+      let _adminChannel = null;
+      // Indicador visual de conexão Realtime
+      let _indicator = null;
+
+      function _showIndicator(msg, color) {
+        if (!_indicator) {
+          _indicator = document.createElement('div');
+          _indicator.id = 'rt-indicator';
+          _indicator.style.cssText = `
+            position:fixed; bottom:96px; left:50%; transform:translateX(-50%);
+            background:${color}; color:white; font-size:.7rem; font-weight:700;
+            padding:.3rem .9rem; border-radius:20px; z-index:400;
+            font-family:var(--font-body); box-shadow:0 2px 8px rgba(0,0,0,0.2);
+            display:flex; align-items:center; gap:.35rem; max-width:90vw;
+            opacity:0; transition:opacity .3s;
+          `;
+          document.body.appendChild(_indicator);
+        }
+        _indicator.style.background = color;
+        _indicator.innerHTML = `<span style="width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.85);display:inline-block;"></span> ${msg}`;
+        _indicator.style.opacity = '1';
+        clearTimeout(_indicator._timer);
+        _indicator._timer = setTimeout(() => {
+          if (_indicator) _indicator.style.opacity = '0';
+        }, 4500);
+      }
+
+      // --- Subscrição do utilizador ---
+      function subscribeUser(userId) {
+        if (_userChannel) {
+          db.removeChannel(_userChannel);
+          _userChannel = null;
+        }
+        if (!userId) return;
+
+        _userChannel = db.channel(`user-realtime-${userId}`)
+          // Perfil actualizado (saldo, nível VIP, etc.)
+          .on('postgres_changes', {
+            event: 'UPDATE',
+            schema: 'public',
+            table: 'profiles',
+            filter: `id=eq.${userId}`
+          }, async (payload) => {
+            const prof = payload.new;
+            if (!prof) return;
+            const u = state.get('user');
+            if (!u || u.id !== userId) return;
+            const changed = [];
+            if (Math.abs((Number(prof.balance)||0) - u.balance) > 0.01) {
+              changed.push('saldo');
+              u.balance = Number(prof.balance)||0;
+            }
+            if ((prof.vip_level||0) !== u.vipLevel) {
+              changed.push('nível VIP');
+              u.vipLevel = prof.vip_level||0;
+            }
+            if (Math.abs((Number(prof.total_profit)||0) - u.totalProfit) > 0.01) {
+              u.totalProfit = Number(prof.total_profit)||0;
+            }
+            u.rechargeTotal = Number(prof.recharge_total)||0;
+            u.firstDepositDone = !!prof.first_deposit_done;
+            u.isBlocked = !!prof.is_blocked;
+            if (!!prof.is_blocked) {
+              destroySession();
+              state.set('user', null);
+              toast('A sua conta foi bloqueada.', 'error');
+              return;
+            }
+            saveUser(u);
+            if (changed.length) {
+              _showIndicator(`🔄 ${changed.join(' e ')} actualizado em tempo real`, '#059669');
+            }
+          })
+          // Novo depósito aprovado
+          .on('postgres_changes', {
+            event: 'UPDATE',
+            schema: 'public',
+            table: 'deposits',
+            filter: `user_id=eq.${userId}`
+          }, (payload) => {
+            const dep = payload.new;
+            if (!dep) return;
+            if (dep.status === 'approved' || dep.status === 'completed') {
+              _showIndicator(`✅ Recarga de MZN ${Number(dep.amount).toFixed(2)} aprovada!`, '#059669');
+              toast(`✅ Recarga aprovada! +MZN ${Number(dep.amount).toFixed(2)}`, 'success');
+            } else if (dep.status === 'rejected') {
+              _showIndicator(`❌ Recarga rejeitada. Contacte o suporte.`, '#ef4444');
+              toast('❌ Recarga rejeitada. Contacte o suporte.', 'error');
+            }
+          })
+          // Levantamento pago ou rejeitado
+          .on('postgres_changes', {
+            event: 'UPDATE',
+            schema: 'public',
+            table: 'withdrawals',
+            filter: `user_id=eq.${userId}`
+          }, (payload) => {
+            const w = payload.new;
+            if (!w) return;
+            if (w.status === 'completed' || w.status === 'paid') {
+              _showIndicator(`💸 Levantamento de MZN ${Number(w.net_amount).toFixed(2)} processado!`, '#2563eb');
+              toast(`💸 Levantamento processado! MZN ${Number(w.net_amount).toFixed(2)}`, 'success');
+            } else if (w.status === 'rejected') {
+              _showIndicator(`❌ Levantamento rejeitado. Contacte o suporte.`, '#ef4444');
+              toast('❌ Levantamento rejeitado. Contacte o suporte.', 'error');
+            }
+          })
+          .subscribe((status) => {
+            if (status === 'SUBSCRIBED') {
+              console.log('[HTX Realtime] Canal do utilizador activo.');
+            } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+              console.warn('[HTX Realtime] Erro no canal do utilizador:', status);
+            }
+          });
+
+        return _userChannel;
+      }
+
+      // --- Subscrição do painel admin ---
+      function subscribeAdmin(onNewDeposit, onNewWithdrawal, onUserUpdate) {
+        if (_adminChannel) {
+          db.removeChannel(_adminChannel);
+          _adminChannel = null;
+        }
+
+        _adminChannel = db.channel('admin-realtime')
+          // Novo depósito submetido por qualquer utilizador
+          .on('postgres_changes', {
+            event: 'INSERT',
+            schema: 'public',
+            table: 'deposits'
+          }, (payload) => {
+            _showIndicator('📥 Novo pedido de recarga recebido!', '#d97706');
+            if (typeof onNewDeposit === 'function') onNewDeposit(payload.new);
+          })
+          // Novo levantamento submetido
+          .on('postgres_changes', {
+            event: 'INSERT',
+            schema: 'public',
+            table: 'withdrawals'
+          }, (payload) => {
+            _showIndicator('📤 Novo pedido de levantamento!', '#7c3aed');
+            if (typeof onNewWithdrawal === 'function') onNewWithdrawal(payload.new);
+          })
+          // Qualquer actualização de utilizador (para estatísticas em tempo real)
+          .on('postgres_changes', {
+            event: 'UPDATE',
+            schema: 'public',
+            table: 'profiles'
+          }, (payload) => {
+            if (typeof onUserUpdate === 'function') onUserUpdate(payload.new);
+          })
+          .subscribe((status) => {
+            if (status === 'SUBSCRIBED') {
+              console.log('[HTX Realtime] Canal do admin activo.');
+              _showIndicator('🟢 Admin Realtime activo', '#4f46e5');
+            } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+              console.warn('[HTX Realtime] Erro no canal admin:', status);
+            }
+          });
+
+        return _adminChannel;
+      }
+
+      // Subscrição de configurações globais (partilhada por todos os clientes)
+      // Quando o admin muda config/VIP, todos os utilizadores vêem a mudança em tempo real
+      function subscribeGlobalConfig() {
+        const cfgChannel = db.channel('global-config')
+          .on('postgres_changes', {
+            event: '*', schema: 'public', table: 'platform_config'
+          }, async () => {
+            await loadPlatformConfig();
+            console.log('[HTX Realtime] platform_config actualizado.');
+          })
+          .on('postgres_changes', {
+            event: '*', schema: 'public', table: 'vip_plans'
+          }, async () => {
+            _vipCache = null; // forçar reload
+            await loadVIPPlans();
+            console.log('[HTX Realtime] vip_plans actualizado.');
+            // Re-renderizar ecrã de investimentos se estiver activo
+            if (state.get('screen') === 'invest') render();
+          })
+          .subscribe();
+        return cfgChannel;
+      }
+
+      // Iniciar subscrição global automaticamente
+      subscribeGlobalConfig();
+
+      // Encerrar todos os canais
+      function unsubscribeAll() {
+        if (_userChannel) { db.removeChannel(_userChannel); _userChannel = null; }
+        if (_adminChannel) { db.removeChannel(_adminChannel); _adminChannel = null; }
+        console.log('[HTX Realtime] Todas as subscrições encerradas.');
+      }
+
+      return { subscribeUser, subscribeAdmin, unsubscribeAll };
+    })();
+  </script>
+</head>
+
+<body>
+<div id="app"></div>
+<div id="toast" class="toast"></div>
+<div id="admin-overlay" style="display:none"></div>
+
+<script>
+// =================================================================
+// SECÇÃO 1 — UTILITÁRIOS BASE
+// =================================================================
+
+function fmt(n) {
+  return (parseFloat(n)||0).toLocaleString('pt-MZ', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = String(str||'');
+  return div.innerHTML;
+}
+
+// SHA-256 via WebCrypto (mesmo algoritmo do original, mantido para compatibilidade)
+async function hashPassword(pw) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+async function verifyPassword(pw, hash) {
+  return (await hashPassword(pw)) === hash;
+}
+
+function validatePhone(p) {
+  // Moçambique: 8[2-7] + 7 dígitos
+  return /^8[2-7]\d{7}$/.test(String(p).replace(/\s/g,''));
+}
+
+function validatePassword(p) {
+  return p && p.length >= 6;
+}
+
+function validateName(n) {
+  return n && n.trim().length >= 2;
+}
+
+function generateRefCode() {
+  return Math.random().toString(36).substring(2,8).toUpperCase();
+}
+
+// Gerar UUID simples (sem dependência)
+function uuid() {
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+    const r = Math.random()*16|0;
+    return (c==='x'?r:(r&0x3|0x8)).toString(16);
+  });
+}
+
+// =================================================================
+// SECÇÃO 2 — SESSÃO / JWT SIMULADO
+// (Arquitectura preparada para backend real)
+// Num backend real: access_token (15min) + refresh_token (7d HttpOnly cookie)
+// Aqui: token simulado com expiração e validação local
+// =================================================================
+
+const SESSION_TTL = 15 * 60 * 1000; // 15 minutos (igual ao backend)
+
+function createSession(user) {
+  const session = {
+    userId: user.phone,
+    name: user.name,
+    issuedAt: Date.now(),
+    expiresAt: Date.now() + SESSION_TTL,
+    // Token simula JWT — em produção viria do servidor
+    token: btoa(JSON.stringify({ sub: user.phone, iat: Date.now(), exp: Date.now() + SESSION_TTL }))
+  };
+  sessionStorage.setItem('htx_session', JSON.stringify(session));
+  // "Refresh token" simulado — vida mais longa para auto-login
+  localStorage.setItem('htx_refresh', JSON.stringify({
+    userId: user.phone,
+    issuedAt: Date.now(),
+    expiresAt: Date.now() + 7 * 24 * 60 * 60 * 1000
+  }));
+  return session;
+}
+
+function getSession() {
+  const raw = sessionStorage.getItem('htx_session');
+  if (!raw) return null;
+  try {
+    const session = JSON.parse(raw);
+    // Verificar expiração (simula JWT exp)
+    if (Date.now() > session.expiresAt) {
+      sessionStorage.removeItem('htx_session');
+      return null;
+    }
+    return session;
+  } catch(e) { return null; }
+}
+
+function refreshSession(user) {
+  // Renovar token (simula POST /auth/refresh)
+  const session = {
+    userId: user.phone,
+    name: user.name,
+    issuedAt: Date.now(),
+    expiresAt: Date.now() + SESSION_TTL,
+    token: btoa(JSON.stringify({ sub: user.phone, iat: Date.now(), exp: Date.now() + SESSION_TTL }))
+  };
+  sessionStorage.setItem('htx_session', JSON.stringify(session));
+  return session;
+}
+
+function destroySession() {
+  sessionStorage.removeItem('htx_session');
+  localStorage.removeItem('htx_refresh');
+  localStorage.removeItem('htx_user');
+  // Sair também do Supabase (não bloqueia)
+  try { window.htxDB && window.htxDB.auth.signOut(); } catch(e) {}
+}
+
+// Tentar auto-login via sessão do Supabase
+async function tryAutoLogin() {
+  try {
+    const { data: { session } } = await window.htxDB.auth.getSession();
+    if (!session) return null;
+    const phone = (session.user.user_metadata && session.user.user_metadata.phone)
+      || session.user.email.split('@')[0];
+    let user = getUserByPhone(phone);
+    if (!user) {
+      const { data: prof } = await window.htxDB.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
+      if (!prof) return null;
+      user = defaultUser(prof.name, prof.phone, '', prof.referred_by || '');
+      user.id = session.user.id;
+    }
+    user.id = session.user.id;
+    await window.htxSync.hydrateUser(user);
+    saveUser(user);
+    refreshSession(user);
+    return user;
+  } catch(e) { console.error('autoLogin', e); return null; }
+}
+
+
+// =================================================================
+// SECÇÃO 3 — CONFIGURAÇÕES DA PLATAFORMA (Supabase como fonte de verdade)
+// Cache local para acesso síncrono, sincronizado com a tabela platform_config
+// =================================================================
+
+// Cache em memória (carregado do Supabase no arranque)
+let _configCache = {};
+let _configLoaded = false;
+let _vipCache = null;
+
+// Valores predefinidos (usados enquanto o Supabase não responde)
+const CONFIG_DEFAULTS = {
+  withdraw_hour_start: 9,
+  withdraw_hour_end: 17,
+  withdraw_discount_pct: 10,
+  emola_number: '867090687',
+  emola_name: 'Aninha Basto',
+  whatsapp_number: '258840000000'
+};
+
+const VIP_DEFAULTS = [
+  { level:0, name:'Starter', dailyProfit:0, unlockCost:0, emoji:'🔒', days:0, rate:'0%', color:'#64748b', image:'' },
+  { level:1, name:'Creme Clarificante', dailyProfit:65, unlockCost:650, emoji:'🧴', days:30, rate:'10%/dia', color:'#ec4899', image:'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80' },
+  { level:2, name:'Capulana Premium', dailyProfit:130, unlockCost:1300, emoji:'👗', days:30, rate:'10%/dia', color:'#f59e0b', image:'https://images.unsplash.com/photo-1590735213920-68192a487bc2?w=600&q=80' },
+  { level:3, name:'Fogão a Gás', dailyProfit:260, unlockCost:2600, emoji:'🍳', days:30, rate:'10%/dia', color:'#f97316', image:'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80' },
+  { level:4, name:'Kit Beleza', dailyProfit:500, unlockCost:5000, emoji:'💄', days:30, rate:'10%/dia', color:'#a855f7', image:'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80' },
+  { level:5, name:'Smartphone', dailyProfit:1000, unlockCost:10000, emoji:'📱', days:30, rate:'10%/dia', color:'#3b82f6', image:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80' },
+  { level:6, name:'Frigorífico', dailyProfit:2000, unlockCost:20000, emoji:'❄️', days:30, rate:'10%/dia', color:'#06b6d4', image:'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&q=80' },
+  { level:7, name:'TV Smart', dailyProfit:5000, unlockCost:50000, emoji:'📺', days:30, rate:'10%/dia', color:'#8b5cf6', image:'https://images.unsplash.com/photo-1593359677879-a4bb92f4834a?w=600&q=80' },
+  { level:8, name:'Automóvel', dailyProfit:10000, unlockCost:100000, emoji:'🚗', days:30, rate:'10%/dia', color:'#10b981', image:'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&q=80' }
+];
+
+// Carregar configurações do Supabase para o cache (chamado no arranque)
+async function loadPlatformConfig() {
+  try {
+    const { data } = await window.htxDB.from('platform_config').select('key, value');
+    if (data && data.length) {
+      _configCache = {};
+      data.forEach(row => {
+        try { _configCache[row.key] = JSON.parse(row.value); }
+        catch(e) { _configCache[row.key] = row.value; }
+      });
+    }
+    _configLoaded = true;
+    // Persistir no localStorage como fallback offline
+    localStorage.setItem('htx_config', JSON.stringify(_configCache));
+  } catch(e) {
+    console.warn('loadPlatformConfig', e);
+    // Fallback: usar localStorage se Supabase falhar
+    try {
+      const raw = localStorage.getItem('htx_config');
+      if (raw) _configCache = JSON.parse(raw);
+    } catch(e2) {}
+  }
+}
+
+// Ler configuração (síncrono — usa cache)
+function getPlatformConfig(key, defaultVal) {
+  const val = _configCache[key];
+  if (val !== undefined) return val;
+  // Fallback localStorage
+  try {
+    const raw = localStorage.getItem('htx_config');
+    const cfg = raw ? JSON.parse(raw) : {};
+    return cfg[key] !== undefined ? cfg[key] : (defaultVal !== undefined ? defaultVal : CONFIG_DEFAULTS[key]);
+  } catch(e) { return defaultVal !== undefined ? defaultVal : CONFIG_DEFAULTS[key]; }
+}
+
+// Gravar configuração no Supabase + cache
+async function setPlatformConfig(key, value) {
+  _configCache[key] = value;
+  // Actualizar localStorage imediatamente (feedback instantâneo)
+  try {
+    const raw = localStorage.getItem('htx_config');
+    const cfg = raw ? JSON.parse(raw) : {};
+    cfg[key] = value;
+    localStorage.setItem('htx_config', JSON.stringify(cfg));
+  } catch(e) {}
+  // Persistir no Supabase (upsert)
+  try {
+    await window.htxDB.from('platform_config').upsert(
+      { key, value: JSON.stringify(value), updated_at: new Date().toISOString() },
+      { onConflict: 'key' }
+    );
+  } catch(e) { console.warn('setPlatformConfig Supabase', e); }
+}
+
+// Carregar planos VIP do Supabase
+async function loadVIPPlans() {
+  try {
+    const { data } = await window.htxDB.from('vip_plans').select('*').order('level');
+    if (data && data.length) {
+      _vipCache = data.map(p => ({
+        level: p.level,
+        name: p.name,
+        dailyProfit: Number(p.daily_profit),
+        unlockCost: Number(p.unlock_cost),
+        emoji: p.emoji || '⭐',
+        days: p.days || 30,
+        rate: p.rate || `${((p.daily_profit/p.unlock_cost)*100).toFixed(1)}%/dia`,
+        color: p.color || '#3b82f6',
+        image: p.image || ''
+      }));
+      localStorage.setItem('htx_vip_plans', JSON.stringify(_vipCache));
+      return _vipCache;
+    }
+  } catch(e) { console.warn('loadVIPPlans', e); }
+  return null;
+}
+
+function getVIPPlans() {
+  // 1. Cache em memória (mais rápido)
+  if (_vipCache) return _vipCache;
+  // 2. localStorage (fallback offline)
+  const stored = localStorage.getItem('htx_vip_plans');
+  if (stored) {
+    try {
+      _vipCache = JSON.parse(stored);
+      return _vipCache;
+    } catch(e) {}
+  }
+  // 3. Valores predefinidos
+  _vipCache = VIP_DEFAULTS;
+  localStorage.setItem('htx_vip_plans', JSON.stringify(_vipCache));
+  return _vipCache;
+}
+
+// Guardar planos VIP no Supabase
+async function saveVIPPlans(plans) {
+  _vipCache = plans;
+  localStorage.setItem('htx_vip_plans', JSON.stringify(plans));
+  try {
+    const rows = plans.filter(p => p.level > 0).map(p => ({
+      level: p.level,
+      name: p.name,
+      daily_profit: p.dailyProfit,
+      unlock_cost: p.unlockCost,
+      emoji: p.emoji,
+      days: p.days,
+      rate: p.rate,
+      color: p.color,
+      image: p.image || '',
+      updated_at: new Date().toISOString()
+    }));
+    await window.htxDB.from('vip_plans').upsert(rows, { onConflict: 'level' });
+  } catch(e) { console.warn('saveVIPPlans Supabase', e); }
+}
+
+// Helpers de configuração (agora async onde necessário)
+function getWithdrawHours() {
+  return {
+    start: parseInt(getPlatformConfig('withdraw_hour_start', 9)),
+    end: parseInt(getPlatformConfig('withdraw_hour_end', 17))
+  };
+}
+async function setWithdrawHours(start, end) {
+  await setPlatformConfig('withdraw_hour_start', start);
+  await setPlatformConfig('withdraw_hour_end', end);
+}
+function getWithdrawDiscount() {
+  return parseFloat(getPlatformConfig('withdraw_discount_pct', 10));
+}
+async function setWithdrawDiscount(pct) {
+  await setPlatformConfig('withdraw_discount_pct', pct);
+}
+function getEmolaNumber() {
+  return getPlatformConfig('emola_number', '867090687');
+}
+async function setEmolaNumber(num) {
+  await setPlatformConfig('emola_number', num.replace(/\D/g,''));
+}
+function getEmolaName() {
+  return getPlatformConfig('emola_name', 'Aninha Basto');
+}
+async function setEmolaName(name) {
+  await setPlatformConfig('emola_name', name);
+}
+
+// =================================================================
+// SECÇÃO 4 — ADMINISTRADORES (Supabase como fonte de verdade)
+// Tabela: admins (id, name, phone, password_hash, role, is_active, created_at, last_login_at)
+// RLS: apenas super-admins podem ler/escrever (via service_role no backend)
+// Para operações client-side usamos anon key com RLS permissiva para admins autenticados
+// =================================================================
+
+async function getAdmins() {
+  try {
+    const { data, error } = await window.htxDB.from('admins').select('*').order('created_at');
+    if (error) throw error;
+    if (data && data.length) {
+      // Mapear colunas do banco para o formato interno
+      const admins = data.map(a => ({
+        id: a.id,
+        name: a.name,
+        phone: a.phone,
+        passwordHash: a.password_hash,
+        role: a.role,
+        isActive: a.is_active !== false,
+        createdAt: a.created_at,
+        lastLoginAt: a.last_login_at
+      }));
+      // Cache local como fallback offline
+      localStorage.setItem('htx_admins', JSON.stringify(admins));
+      return admins;
+    }
+  } catch(e) {
+    console.warn('getAdmins Supabase', e);
+  }
+  // Fallback: localStorage (offline ou erro de rede)
+  const stored = localStorage.getItem('htx_admins');
+  if (stored) {
+    try { return JSON.parse(stored); } catch(e) {}
+  }
+  // Último recurso: criar super-admin padrão localmente
+  const defaultHash = await hashPassword('HTX@admin2024');
+  const defaultAdmin = {
+    id: uuid(), name: 'Super Administrador', phone: '872344381',
+    passwordHash: defaultHash, role: 'super', isActive: true,
+    createdAt: new Date().toISOString()
+  };
+  return [defaultAdmin];
+}
+
+async function verifyAdmin(phone, password) {
+  const admins = await getAdmins();
+  const admin = admins.find(a => a.phone === phone && a.isActive !== false);
+  if (!admin) return null;
+  const ok = await verifyPassword(password, admin.passwordHash);
+  if (!ok) return null;
+  // Actualizar último login no Supabase
+  try {
+    await window.htxDB.from('admins')
+      .update({ last_login_at: new Date().toISOString() })
+      .eq('id', admin.id);
+  } catch(e) { console.warn('verifyAdmin update', e); }
+  admin.lastLoginAt = new Date().toISOString();
+  return admin;
+}
+
+async function addAdmin(name, phone, password, role='admin') {
+  const admins = await getAdmins();
+  if (admins.some(a => a.phone === phone)) throw new Error('Telefone já registado como admin');
+  const passwordHash = await hashPassword(password);
+  const newAdmin = {
+    id: uuid(), name, phone,
+    password_hash: passwordHash,
+    role, is_active: true,
+    created_at: new Date().toISOString()
+  };
+  // Inserir no Supabase (fonte de verdade)
+  const { error } = await window.htxDB.from('admins').insert(newAdmin);
+  if (error) throw new Error('Erro ao criar admin: ' + error.message);
+  writeAuditLog(currentAdmin?.id, null, 'add_admin', { newAdminPhone: phone, role });
+  return { ...newAdmin, passwordHash, isActive: true, createdAt: newAdmin.created_at };
+}
+
+async function deleteAdmin(id) {
+  const admins = await getAdmins();
+  const admin = admins.find(a => a.id === id);
+  if (!admin) throw new Error('Admin não encontrado');
+  if (admin.role === 'super') throw new Error('Não é possível remover o super-admin');
+  const { error } = await window.htxDB.from('admins').delete().eq('id', id);
+  if (error) throw new Error('Erro ao remover admin: ' + error.message);
+  writeAuditLog(currentAdmin?.id, null, 'remove_admin', { removedId: id });
+  return true;
+}
+
+// =================================================================
+// SECÇÃO 5 — AUDIT LOGS (Supabase — imutáveis, apenas INSERT)
+// Tabela: audit_logs (id, admin_id, user_id, action, details, created_at)
+// Cache local para leitura offline, escrita sempre vai ao Supabase
+// =================================================================
+
+function writeAuditLog(adminId, userId, action, details) {
+  const entry = {
+    id: uuid(),
+    admin_id: adminId || null,
+    user_id: userId || null,
+    action,
+    details: details || {},
+    created_at: new Date().toISOString()
+  };
+  // Inserir no Supabase (não bloqueia a UI — fire and forget)
+  window.htxDB.from('audit_logs').insert(entry).then(({ error }) => {
+    if (error) console.warn('writeAuditLog Supabase', error);
+  });
+  // Cache local como fallback e para leitura imediata
+  try {
+    const logs = JSON.parse(localStorage.getItem('htx_audit_logs') || '[]');
+    logs.push({
+      id: entry.id,
+      adminId: entry.admin_id,
+      userId: entry.user_id,
+      action: entry.action,
+      details: entry.details,
+      createdAt: entry.created_at
+    });
+    if (logs.length > 500) logs.splice(0, logs.length - 500);
+    localStorage.setItem('htx_audit_logs', JSON.stringify(logs));
+  } catch(e) {}
+}
+
+async function getAuditLogs() {
+  try {
+    const { data, error } = await window.htxDB
+      .from('audit_logs')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(200);
+    if (error) throw error;
+    if (data) {
+      // Mapear para formato interno + actualizar cache
+      const logs = data.map(l => ({
+        id: l.id,
+        adminId: l.admin_id,
+        userId: l.user_id,
+        action: l.action,
+        details: l.details || {},
+        createdAt: l.created_at
+      }));
+      localStorage.setItem('htx_audit_logs', JSON.stringify(logs));
+      return logs;
+    }
+  } catch(e) {
+    console.warn('getAuditLogs Supabase', e);
+  }
+  // Fallback offline
+  try {
+    return JSON.parse(localStorage.getItem('htx_audit_logs') || '[]');
+  } catch(e) { return []; }
+}
+
+// =================================================================
+// SECÇÃO 6 — UTILIZADORES (simula tabela users do PostgreSQL)
+// =================================================================
+
+function getUserByPhone(phone) {
+  try {
+    const raw = localStorage.getItem('htx_user_' + phone);
+    return raw ? JSON.parse(raw) : null;
+  } catch(e) { return null; }
+}
+
+function getAllUsers() {
+  const users = [];
+  for (let i=0; i<localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (key && key.startsWith('htx_user_') && key !== 'htx_user') {
+      try { users.push(JSON.parse(localStorage.getItem(key))); } catch(e) {}
+    }
+  }
+  return users;
+}
+
+function saveUser(user) {
+  // Sempre actualizar updatedAt (simula campo updated_at do PostgreSQL)
+  user.updatedAt = new Date().toISOString();
+  localStorage.setItem('htx_user_' + user.phone, JSON.stringify(user));
+  // Sincronizar utilizador em sessão
+  const current = state.get('user');
+  if (current && current.phone === user.phone) {
+    state.setDirect('user', user);
+    localStorage.setItem('htx_user', JSON.stringify(user));
+  }
+}
+
+function defaultUser(name, phone, passwordHash, refCode) {
+  return {
+    id: uuid(),
+    name: name.trim(),
+    phone,
+    passwordHash,
+    balance: 0,
+    rechargeTotal: 0,
+    vipLevel: 0,
+    totalProfit: 0,
+    referralCode: generateRefCode(),
+    referredBy: refCode || '',
+    firstDepositDone: false,
+    team: [],
+    transactions: [],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    isBlocked: false,
+    vipActivatedAt: null,
+    lastWithdrawTs: null,
+    lastCollectDate: null,
+    customDailyProfit: undefined
+  };
+}
+
+// =================================================================
+// SECÇÃO 7 — LÓGICA FINANCEIRA (server-side simulation)
+// Toda a lógica de saldo/lucros é calculada aqui, nunca confiando
+// em valores do formulário diretamente — espelha a arquitectura
+// do backend (SELECT FOR UPDATE + transaction atómica)
+// =================================================================
+
+/**
+ * Calcula rendimento pendente (espelha collectService.js)
+ * Toda a aritmética é feita com base nos dados do "servidor" (localStorage),
+ * não em valores introduzidos pelo utilizador.
+ */
+function getPendingCollect(user) {
+  if (!user) user = state.get('user');
+  if (!user || user.vipLevel === 0) {
+    return { pending: 0, canCollect: false, cycles: 0, nextInMs: 0, dailyProfit: 0 };
+  }
+  const vip = getVIPPlans().find(v => v.level === user.vipLevel);
+  if (!vip) return { pending: 0, canCollect: false, cycles: 0, nextInMs: 0, dailyProfit: 0 };
+
+  const now = new Date();
+  const activatedAt = user.vipActivatedAt ? new Date(user.vipActivatedAt) : new Date(user.createdAt);
+  const lastCollect = user.lastCollectDate ? new Date(user.lastCollectDate) : activatedAt;
+  const msCycle = 24 * 60 * 60 * 1000;
+  const cyclesSinceLast = Math.floor((now - lastCollect) / msCycle);
+  const canCollect = cyclesSinceLast >= 1;
+  const dailyProfit = (user.customDailyProfit !== undefined && user.customDailyProfit !== null)
+    ? user.customDailyProfit
+    : vip.dailyProfit;
+  const pending = cyclesSinceLast * dailyProfit;
+  const nextCollect = new Date(lastCollect.getTime() + (cyclesSinceLast + 1) * msCycle);
+  const nextInMs = Math.max(0, nextCollect - now);
+  return { pending, canCollect, cycles: cyclesSinceLast, nextInMs, dailyProfit };
+}
+
+/**
+ * Executar coleta (simula POST /user/collect com SELECT FOR UPDATE)
+ * Operação atómica: actualiza saldo + regista transacção em conjunto
+ */
+async function doCollect() {
+  const user = state.get('user');
+  if (!user) return;
+
+  // Re-ler do "servidor" para evitar race condition
+  const freshUser = getUserByPhone(user.phone);
+  if (!freshUser) { toast('Erro ao ler dados', 'error'); return; }
+
+  const { pending, canCollect } = getPendingCollect(freshUser);
+  if (!canCollect || pending <= 0) {
+    toast('Rendimento ainda não disponível.', 'info');
+    return;
+  }
+
+  // Operação atómica (simula db.transaction)
+  freshUser.balance += pending;
+  freshUser.totalProfit += pending;
+  freshUser.lastCollectDate = new Date().toISOString();
+  freshUser.transactions = freshUser.transactions || [];
+  const collectTx = {
+    id: uuid(),
+    type: 'profit',
+    desc: `Coleta de rendimento — ${getPendingCollect(freshUser).cycles || 1} dia(s) × ${fmt(getPendingCollect(user).dailyProfit)} MT`,
+    amount: pending,
+    status: 'completed',
+    date: new Date().toISOString()
+  };
+  freshUser.transactions.push(collectTx);
+
+  saveUser(freshUser);
+  state.set('user', freshUser);
+
+  // Persistir no Supabase (saldo + transacção)
+  try {
+    await window.htxSync.pushProfile(freshUser);
+    await window.htxSync.recordTransaction(freshUser.id, collectTx);
+  } catch(e) { console.warn('collect sync', e); }
+
+  toast(`✅ Coletou MZN ${fmt(pending)}!`, 'success');
+}
+
+/**
+ * Validações de levantamento (server-side simulation)
+ * Em produção: estas validações correm no servidor, NUNCA no frontend
+ */
+function validateWithdraw(user, amount, phone) {
+  const errors = [];
+  if (!user) { errors.push('Sessão inválida'); return errors; }
+  if (user.vipLevel === 0) errors.push('Sem plano VIP activo.');
+  const hours = getWithdrawHours();
+  const hour = new Date().getHours();
+  if (hour < hours.start || hour >= hours.end) {
+    errors.push(`Levantamentos disponíveis das ${hours.start}h às ${hours.end}h.`);
+  }
+  if (user.lastWithdrawTs) {
+    const last = new Date(user.lastWithdrawTs);
+    const cycleStart = user.vipActivatedAt ? new Date(user.vipActivatedAt) : new Date(user.createdAt);
+    const msCycle = 24*60*60*1000;
+    const cyclesSince = Math.floor((new Date() - cycleStart) / msCycle);
+    const currentCycleStart = new Date(cycleStart.getTime() + cyclesSince * msCycle);
+    if (last >= currentCycleStart) errors.push('Já levantou neste ciclo de 24h.');
+  }
+  if (!amount || isNaN(amount) || amount < 50) errors.push('Valor mínimo MZN 50.');
+  if (amount > user.balance) errors.push('Saldo insuficiente.');
+  if (!validatePhone(phone)) errors.push('Número M-Pesa inválido.');
+  return errors;
+}
+
+/**
+ * Calcular desconto e valor líquido (server-side simulation)
+ * Em produção: desconto calculado APENAS no servidor
+ */
+function calcWithdraw(gross) {
+  const pct = getWithdrawDiscount();
+  const discount = gross * pct / 100;
+  const net = gross - discount;
+  return { gross, discount, net, pct };
+}
+
+// =================================================================
+// SECÇÃO 8 — ESTADO GLOBAL
+// =================================================================
+
+const state = (() => {
+  let _data = {
+    screen: 'home',
+    user: null,
+    modal: null,
+    modalData: null,
+    loading: false,
+    authTab: 'login'
+  };
+  let _rendering = false;
+  return {
+    get: (k) => _data[k],
+    set: (k, v) => { _data[k] = v; if (!_rendering) render(); },
+    setDirect: (k, v) => { _data[k] = v; },  // sem re-render (para updates internos)
+    getAll: () => ({..._data})
+  };
+})();
+
+// =================================================================
+// SECÇÃO 9 — TOAST
+// =================================================================
+
+let _toastTimer;
+function toast(msg, type='success') {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  const icon = type==='success' ? 'check-circle' : type==='error' ? 'times-circle' : 'info-circle';
+  el.className = `toast ${type} show`;
+  el.innerHTML = `<i class="fas fa-${icon}"></i> ${escapeHtml(msg)}`;
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => { el.className = 'toast'; }, 3500);
+}
+
+// =================================================================
+// SECÇÃO 10 — RENDER PRINCIPAL
+// =================================================================
+
+function render() {
+  const app = document.getElementById('app');
+  if (!app) return;
+  const user = state.get('user');
+
+  if (!user) {
+    app.innerHTML = renderAuth();
+    bindAuthEvents();
+    return;
+  }
+
+  // Renovar sessão a cada render (simula token refresh automático)
+  refreshSession(user);
+
+  const screen = state.get('screen');
+  let content = '';
+  if      (screen === 'home')         content = renderHome();
+  else if (screen === 'invest')       content = renderInvest();
+  else if (screen === 'team')         content = renderTeam();
+  else if (screen === 'transactions') content = renderTransactions();
+  else if (screen === 'profile')      content = renderProfile();
+  else if (screen === 'about')        content = renderAbout();
+  else                                content = renderHome();
+
+  const waNum = getPlatformConfig('whatsapp_number', '258840000000');
+
+  app.innerHTML = `
+    <div class="screen">
+      ${renderHeader()}
+      ${content}
+      ${renderBottomNav()}
+      <div class="floating-buttons">
+        <button class="float-btn float-tg" onclick="toast('Suporte Telegram em breve','info')">
+          <i class="fab fa-telegram-plane"></i>
+        </button>
+        <button class="float-btn float-wa" onclick="window.open('https://wa.me/${waNum}?text=Olá%20preciso%20de%20ajuda','_blank')">
+          <i class="fab fa-whatsapp"></i>
+        </button>
+      </div>
+    </div>`;
+
+  const modal = state.get('modal');
+  if (modal) {
+    app.insertAdjacentHTML('beforeend', renderModal());
+    bindModalEvents();
+  }
+
+  addAdminGesture();
+}
+
+// ----- Header -----
+function renderHeader() {
+  const user = state.get('user');
+  const vip = getVIPPlans().find(v=>v.level===user.vipLevel) || getVIPPlans()[0];
+  return `
+    <div class="header">
+      <div class="header-top">
+        <div class="logo" id="logo-tap">
+          <div class="logo-icon"><i class="fas fa-fire" style="color:#60a5fa;"></i></div>
+          <span class="logo-text">HTX</span>
+        </div>
+        <div class="security-badge">
+          <i class="fas fa-shield-alt"></i> Sessão segura
+        </div>
+      </div>
+      <div class="header-bottom">
+        <div>
+          <div class="user-greeting">Olá, ${escapeHtml(user.name.split(' ')[0])} 👋</div>
+          <div class="user-phone">+258 ${escapeHtml(user.phone)}</div>
+        </div>
+        <div class="vip-badge"><i class="fas fa-crown"></i> ${escapeHtml(vip.name)}</div>
+      </div>
+    </div>`;
+}
+
+// ----- Nav -----
+function renderBottomNav() {
+  const current = state.get('screen');
+  const items = [
+    { id:'home',         icon:'home',       label:'Início' },
+    { id:'invest',       icon:'chart-line', label:'Investir' },
+    { id:'team',         icon:'users',      label:'Equipa' },
+    { id:'transactions', icon:'receipt',    label:'Histórico' },
+    { id:'profile',      icon:'user',       label:'Perfil' }
+  ];
+  return `<div class="bottom-nav">
+    ${items.map(i => `
+      <button class="nav-item ${current===i.id?'active':''}" onclick="navigate('${i.id}')">
+        <div class="nav-icon"><i class="fas fa-${i.icon}"></i></div>
+        <span>${i.label}</span>
+      </button>`).join('')}
+  </div>`;
+}
+
+function navigate(screen) {
+  state.setDirect('screen', screen);
+  state.set('modal', null);
+}
+
+function openModal(type, data) {
+  state.setDirect('modal', type);
+  if (data) state.setDirect('modalData', data);
+  render();
+}
+
+function closeModal() {
+  state.setDirect('modal', null);
+  state.setDirect('modalData', null);
+  render();
+}
+
+// =================================================================
+// SECÇÃO 11 — ECRÃS
+// =================================================================
+
+// ----- HOME -----
+function renderHome() {
+  const user = state.get('user');
+  const { pending, canCollect, nextInMs, dailyProfit } = getPendingCollect(user);
+
+  function fmtCountdown(ms) {
+    if (ms <= 0) return '<span style="color:var(--green-main);font-weight:800;">Disponível agora!</span>';
+    const h = Math.floor(ms / 3600000);
+    const m = Math.floor((ms % 3600000) / 60000);
+    return `${h}h ${m}m`;
+  }
+
+  const recentTxs = (user.transactions||[]).slice(-3).reverse();
+
+  return `
+    <div class="balance-card">
+      <div class="balance-row">
+        <div>
+          <div class="balance-label">Saldo disponível</div>
+          <div class="balance-amount">MZN ${fmt(user.balance)}</div>
+        </div>
+        <div style="text-align:right">
+          <div class="balance-label">Lucro Total</div>
+          <div class="balance-sub">MZN ${fmt(user.totalProfit)}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-grid">
+      <button class="action-btn" onclick="openModal('recharge')">
+        <div class="action-icon" style="background:#2563eb"><i class="fas fa-plus"></i></div>
+        <span class="action-label">Recarregar</span>
+      </button>
+      <button class="action-btn" onclick="openModal('withdraw')">
+        <div class="action-icon" style="background:#059669"><i class="fas fa-money-bill-wave"></i></div>
+        <span class="action-label">Levantar</span>
+      </button>
+      <button class="action-btn" onclick="navigate('invest')">
+        <div class="action-icon" style="background:#d97706"><i class="fas fa-chart-line"></i></div>
+        <span class="action-label">Investir</span>
+      </button>
+      <button class="action-btn" onclick="navigate('team')">
+        <div class="action-icon" style="background:#7c3aed"><i class="fas fa-users"></i></div>
+        <span class="action-label">Equipa</span>
+      </button>
+    </div>
+
+    <div class="section-card" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:2px solid #22c55e;">
+      <div class="section-title" style="color:#166534;">
+        <i class="fas fa-hand-holding-usd"></i>
+        Coletar Rendimento
+        <span style="font-size:.8rem;font-weight:500;color:#4ade80;">(${fmt(dailyProfit)} MT/dia)</span>
+      </div>
+      <div style="text-align:center;margin-bottom:1rem;">
+        <div style="font-size:2.2rem;font-weight:800;color:#15803d;font-family:var(--font-head);">MZN ${fmt(pending)}</div>
+        <div style="font-size:.85rem;color:#4b7c59;margin-top:.25rem;">pendente a coletar</div>
+      </div>
+      <div class="info-box green" style="margin-bottom:1rem;">
+        <i class="fas fa-clock"></i>
+        <div>Próxima coleta: ${fmtCountdown(nextInMs)}</div>
+      </div>
+      <button class="btn-green" onclick="doCollect()" ${!canCollect?'disabled':''}>
+        ${canCollect ? 'COLETAR AGORA' : 'AGUARDAR PRÓXIMO CICLO'}
+      </button>
+    </div>
+
+    <div class="section-card">
+      <div class="flex-between" style="margin-bottom:1rem;">
+        <span class="section-title" style="margin-bottom:0;">Transacções Recentes</span>
+        <button onclick="navigate('transactions')" style="background:none;border:none;color:var(--blue-bright);font-size:.83rem;cursor:pointer;font-family:var(--font-body);">Ver todas</button>
+      </div>
+      ${recentTxs.length ? recentTxs.map(tx => renderTxRow(tx)).join('') :
+        '<div class="empty-state"><div class="empty-icon"><i class="fas fa-receipt"></i></div><div class="empty-text">Sem transacções ainda</div></div>'}
+    </div>`;
+}
+
+function renderTxRow(tx) {
+  const isPos = (tx.amount||0) > 0;
+  const icons = { profit:'chart-line', recharge:'arrow-down', withdraw:'arrow-up', bonus:'gift' };
+  const colors = { profit:'#10b981', recharge:'#3b82f6', withdraw:'#f97316', bonus:'#f59e0b' };
+  const icon = icons[tx.type] || 'circle';
+  const color = colors[tx.type] || '#64748b';
+  const statusHtml = tx.pending
+    ? '<div class="tx-status pending"><i class="fas fa-clock"></i> A aguardar aprovação</div>'
+    : (tx.status === 'rejected' ? '<div class="tx-status rejected"><i class="fas fa-times"></i> Rejeitado</div>' : '');
+  return `
+    <div class="tx-item">
+      <div style="display:flex;align-items:center;flex:1;min-width:0;">
+        <div class="tx-icon" style="background:${color}22;color:${color};margin-right:.75rem;">
+          <i class="fas fa-${icon}"></i>
+        </div>
+        <div style="min-width:0;">
+          <div class="tx-desc">${escapeHtml(tx.desc||'')}</div>
+          <div class="tx-date">${new Date(tx.date).toLocaleString('pt-MZ')}</div>
+          ${statusHtml}
+        </div>
+      </div>
+      <div class="tx-amount ${isPos?'pos':'neg'}" style="flex-shrink:0;margin-left:.5rem;">
+        ${isPos?'+':''}MZN ${fmt(Math.abs(tx.amount||0))}
+      </div>
+    </div>`;
+}
+
+// ----- INVEST -----
+function renderInvest() {
+  const user = state.get('user');
+  const plans = getVIPPlans().filter(v => v.level > 0);
+  return `
+    <div class="page-header">
+      <div class="page-title">Planos de Investimento</div>
+      <div class="page-sub">Invista e lucre diariamente (coleta manual a cada 24h)</div>
+    </div>
+    ${plans.map(v => renderVipCard(v, user)).join('')}`;
+}
+
+function renderVipCard(vip, user) {
+  const owned = user.vipLevel >= vip.level;
+  const dailyProfit = (user.customDailyProfit !== undefined && user.customDailyProfit !== null && owned)
+    ? user.customDailyProfit : vip.dailyProfit;
+  const monthlyTotal = dailyProfit * vip.days;
+
+  return `
+    <div class="vip-card ${owned?'owned':''}">
+      <div class="vip-card-img">
+        <img src="${escapeHtml(vip.image||'')}" alt="${escapeHtml(vip.name)}"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="emoji-fallback">${vip.emoji}</div>
+        ${owned
+          ? `<div class="vip-badge-overlay" style="background:${vip.color};"><i class="fas fa-check-circle"></i> Activo</div>`
+          : `<div class="vip-badge-overlay" style="background:rgba(0,0,0,0.55);">${vip.emoji} VIP ${vip.level}</div>`}
+        <div class="vip-card-gradient"></div>
+        <div class="vip-card-name">VIP ${vip.level} — ${escapeHtml(vip.name)}</div>
+      </div>
+      <div class="vip-card-body">
+        <div class="vip-stats">
+          <div class="vip-stat">
+            <div class="stat-lbl">Investimento</div>
+            <div style="font-weight:800;font-size:.88rem;">MZN ${fmt(vip.unlockCost)}</div>
+          </div>
+          <div class="vip-stat">
+            <div class="stat-lbl">Rendimento/dia</div>
+            <div style="font-weight:800;font-size:.88rem;color:${vip.color};">MZN ${fmt(dailyProfit)}</div>
+          </div>
+          <div class="vip-stat">
+            <div class="stat-lbl">Total ${vip.days}d</div>
+            <div style="font-weight:800;font-size:.88rem;color:var(--green-main);">MZN ${fmt(monthlyTotal)}</div>
+          </div>
+        </div>
+        <div class="info-box green" style="margin-bottom:.9rem;">
+          <i class="fas fa-bolt"></i>
+          <span>Renda diária: <strong>MZN ${fmt(dailyProfit)}</strong> — coleta disponível a cada 24h</span>
+        </div>
+        ${owned
+          ? `<div class="btn-done"><i class="fas fa-check-circle"></i> Plano Activo</div>`
+          : `<button class="btn-primary" style="background:linear-gradient(135deg,${vip.color},${vip.color}cc);"
+               onclick="showInvestInfo(${vip.level})">
+               Activar por MZN ${fmt(vip.unlockCost)}
+             </button>`}
+      </div>
+    </div>`;
+}
+
+function showInvestInfo(level) {
+  const vip = getVIPPlans().find(v=>v.level===level);
+  if (!vip) return;
+  openModal('investinfo', { vip });
+}
+
+// ----- TEAM -----
+function renderTeam() {
+  const user = state.get('user');
+  const team = user.team || [];
+  const bonusTotal = (user.transactions||[])
+    .filter(t=>t.type==='bonus')
+    .reduce((s,t)=>s+(t.amount||0), 0);
+
+  return `
+    <div class="referral-card">
+      <div style="font-size:.85rem;opacity:.9;margin-bottom:.5rem;">O seu código de referência</div>
+      <div class="referral-code-row">
+        <div class="referral-code">${escapeHtml(user.referralCode)}</div>
+        <button class="copy-btn" onclick="copyRefCode('${escapeHtml(user.referralCode)}')">
+          <i class="fas fa-copy"></i> Copiar
+        </button>
+      </div>
+      <div style="margin-top:.75rem;font-size:.85rem;opacity:.9;">
+        🎁 Ganhe <strong>10%</strong> de bónus no primeiro depósito de cada recrutado!
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val">${team.length}</div>
+          <div class="stat-lbl">Membros</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="font-size:1rem;">MZN ${fmt(bonusTotal)}</div>
+          <div class="stat-lbl">Bónus total</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">${team.filter(m=>m.firstDepositAt).length}</div>
+          <div class="stat-lbl">Depósitos</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-title"><i class="fas fa-users"></i> Membros da Equipa</div>
+      ${team.map(m => `
+        <div class="team-member">
+          <div style="display:flex;align-items:center;">
+            <div class="member-avatar">${(m.phone||'?').slice(-1)}</div>
+            <div>
+              <div style="font-weight:600;font-size:.88rem;">+258 ***${escapeHtml((m.phone||'').slice(-4))}</div>
+              <div style="font-size:.75rem;color:var(--text-muted);">Aderiu ${new Date(m.joinedAt||Date.now()).toLocaleDateString('pt-MZ')}</div>
+            </div>
+          </div>
+          <div style="font-size:.82rem;">
+            ${m.firstDepositAt
+              ? '<span class="text-green"><i class="fas fa-check-circle"></i> Depósito feito</span>'
+              : '<span style="color:var(--text-muted);">⏳ Aguarda depósito</span>'}
+          </div>
+        </div>`).join('') ||
+        '<div class="empty-state"><div class="empty-icon"><i class="fas fa-users"></i></div><div class="empty-text">Nenhum membro ainda</div><div class="empty-text" style="font-size:.8rem;margin-top:.35rem;">Partilhe o seu código para começar a ganhar bónus</div></div>'}
+    </div>`;
+}
+
+function copyRefCode(code) {
+  navigator.clipboard.writeText(code).then(() => toast('Código copiado!', 'success'));
+}
+
+// ----- TRANSACTIONS -----
+function renderTransactions() {
+  const user = state.get('user');
+  const txs = (user.transactions||[]).slice().reverse();
+  return `
+    <div class="page-header">
+      <div class="page-title">Transacções</div>
+      <div class="page-sub">Histórico completo (${txs.length} registos)</div>
+    </div>
+    <div class="section-card">
+      ${txs.length ? txs.map(tx => renderTxRow(tx)).join('') :
+        '<div class="empty-state"><div class="empty-icon"><i class="fas fa-receipt"></i></div><div class="empty-text">Sem transacções ainda</div></div>'}
+    </div>`;
+}
+
+// ----- PROFILE -----
+function renderProfile() {
+  const user = state.get('user');
+  const initial = (user.name[0]||'U').toUpperCase();
+  const vip = getVIPPlans().find(v=>v.level===user.vipLevel) || getVIPPlans()[0];
+  return `
+    <div class="section-card">
+      <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;">
+        <div class="profile-avatar">${initial}</div>
+        <div>
+          <div style="font-family:var(--font-head);font-size:1.1rem;font-weight:800;">${escapeHtml(user.name)}</div>
+          <div style="color:var(--text-muted);font-size:.88rem;margin-top:.15rem;">+258 ${escapeHtml(user.phone)}</div>
+          <div class="vip-badge" style="display:inline-flex;margin-top:.4rem;"><i class="fas fa-crown"></i> ${escapeHtml(vip.name)}</div>
+        </div>
+      </div>
+      <div class="stats-grid" style="margin-bottom:1.25rem;">
+        <div class="stat-box">
+          <div class="stat-val" style="font-size:1.1rem;">MZN ${fmt(user.balance)}</div>
+          <div class="stat-lbl">Saldo</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="font-size:1.1rem;">MZN ${fmt(user.totalProfit)}</div>
+          <div class="stat-lbl">Lucro</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">${(user.team||[]).length}</div>
+          <div class="stat-lbl">Equipa</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="menu-item" onclick="navigate('transactions')">
+        <span><i class="fas fa-receipt" style="margin-right:.6rem;color:var(--blue-bright);"></i> Histórico de Transacções</span>
+        <i class="fas fa-chevron-right" style="color:var(--text-muted);font-size:.8rem;"></i>
+      </div>
+      <div class="menu-item" onclick="openModal('changepass')">
+        <span><i class="fas fa-lock" style="margin-right:.6rem;color:var(--gold-dark);"></i> Alterar Senha</span>
+        <i class="fas fa-chevron-right" style="color:var(--text-muted);font-size:.8rem;"></i>
+      </div>
+      <div class="menu-item" onclick="navigate('invest')">
+        <span><i class="fas fa-crown" style="margin-right:.6rem;color:var(--gold);"></i> Planos VIP</span>
+        <i class="fas fa-chevron-right" style="color:var(--text-muted);font-size:.8rem;"></i>
+      </div>
+      <div class="menu-item" onclick="navigate('about')">
+        <span><i class="fas fa-info-circle" style="margin-right:.6rem;color:var(--blue-light);"></i> Sobre a HTX</span>
+        <i class="fas fa-chevron-right" style="color:var(--text-muted);font-size:.8rem;"></i>
+      </div>
+      <div class="menu-item" onclick="doLogout()" style="border-bottom:none;">
+        <span style="color:var(--red);"><i class="fas fa-sign-out-alt" style="margin-right:.6rem;"></i> Terminar Sessão</span>
+        <i class="fas fa-chevron-right" style="color:var(--text-muted);font-size:.8rem;"></i>
+      </div>
+    </div>`;
+}
+
+// ----- ABOUT -----
+function renderAbout() {
+  const users = getAllUsers();
+  const totalRecharge = users.reduce((s,u)=>s+(u.rechargeTotal||0),0);
+  const waNum = getPlatformConfig('whatsapp_number', '258840000000');
+  return `
+    <div class="page-header">
+      <div class="page-title">Sobre a HTX</div>
+      <div class="page-sub">Plataforma de Investimento Digital</div>
+    </div>
+    <div class="section-card">
+      <div style="text-align:center;margin-bottom:1.25rem;">
+        <div class="auth-logo-icon" style="margin:0 auto 1rem;">
+          <i class="fas fa-fire" style="color:#60a5fa;font-size:2rem;"></i>
+        </div>
+        <div style="font-family:var(--font-head);font-size:1.4rem;font-weight:900;">HTX Investimentos</div>
+        <div style="color:var(--text-muted);font-size:.88rem;">Moçambique</div>
+      </div>
+      <div class="info-box blue">
+        <i class="fas fa-bullseye"></i>
+        <div><strong>Missão</strong><br>Democratizar o acesso a oportunidades de investimento digital em Moçambique.</div>
+      </div>
+      <div class="info-box green">
+        <i class="fas fa-eye"></i>
+        <div><strong>Visão</strong><br>Ser a maior plataforma de investimento digital do país.</div>
+      </div>
+      <div class="stats-grid" style="margin-bottom:1.25rem;">
+        <div class="stat-box">
+          <div class="stat-val">${users.length}</div>
+          <div class="stat-lbl">Utilizadores</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="font-size:1rem;">MZN ${fmt(totalRecharge)}</div>
+          <div class="stat-lbl">Investido</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">+15%</div>
+          <div class="stat-lbl">Crescimento</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="menu-item" onclick="window.open('https://t.me/HTXInvestMZ','_blank')">
+        <span><i class="fab fa-telegram-plane" style="margin-right:.6rem;color:#0088cc;"></i> Telegram</span>
+        <i class="fas fa-external-link-alt" style="color:var(--text-muted);font-size:.8rem;"></i>
+      </div>
+      <div class="menu-item" onclick="window.open('https://wa.me/${waNum}','_blank')">
+        <span><i class="fab fa-whatsapp" style="margin-right:.6rem;color:#25d366;"></i> WhatsApp</span>
+        <i class="fas fa-external-link-alt" style="color:var(--text-muted);font-size:.8rem;"></i>
+      </div>
+      <div class="menu-item" onclick="window.open('https://facebook.com/HTXInvestMZ','_blank')">
+        <span><i class="fab fa-facebook" style="margin-right:.6rem;color:#1877f2;"></i> Facebook</span>
+        <i class="fas fa-external-link-alt" style="color:var(--text-muted);font-size:.8rem;"></i>
+      </div>
+      <div class="menu-item" onclick="window.open('https://instagram.com/htxinvest_mz','_blank')">
+        <span><i class="fab fa-instagram" style="margin-right:.6rem;color:#e1306c;"></i> Instagram</span>
+        <i class="fas fa-external-link-alt" style="color:var(--text-muted);font-size:.8rem;"></i>
+      </div>
+      <div class="menu-item" onclick="location.href='mailto:suporte@htx.co.mz'" style="border-bottom:none;">
+        <span><i class="fas fa-envelope" style="margin-right:.6rem;color:var(--blue-bright);"></i> suporte@htx.co.mz</span>
+        <i class="fas fa-external-link-alt" style="color:var(--text-muted);font-size:.8rem;"></i>
+      </div>
+    </div>`;
+}
+
+function doLogout() {
+  destroySession();
+  state.setDirect('user', null);
+  state.setDirect('screen', 'home');
+  state.setDirect('modal', null);
+  render();
+  toast('Sessão terminada.', 'info');
+}
+
+// =================================================================
+// SECÇÃO 12 — MODAIS
+// =================================================================
+
+function renderModal() {
+  const type = state.get('modal');
+  if (type === 'recharge')    return renderRechargeModal();
+  if (type === 'withdraw')    return renderWithdrawModal();
+  if (type === 'changepass')  return renderChangePassModal();
+  if (type === 'investinfo')  return renderInvestInfoModal();
+  return '';
+}
+
+// ----- RECHARGE MODAL -----
+function renderRechargeModal() {
+  return `
+    <div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="modal-title">Recarregar Conta</div>
+        <div class="modal-sub">Pagamento via e-Mola</div>
+
+        <div class="info-box" style="background:#fff7ed;">
+          <i class="fas fa-mobile-alt" style="color:#f97316;"></i>
+          <div>
+            <div style="font-weight:700;font-size:.88rem;color:#7c2d12;margin-bottom:.2rem;">Envie para este número e-Mola:</div>
+            <div style="font-size:1.1rem;font-weight:900;letter-spacing:1px;color:#9a3412;font-family:var(--font-head);">${escapeHtml(getEmolaNumber())}</div>
+            <div style="font-size:.8rem;color:#7c2d12;margin-top:.15rem;">Nome: <strong>${escapeHtml(getEmolaName())}</strong></div>
+          </div>
+        </div>
+
+        <div class="input-wrap">
+          <label class="input-label">Valor a recarregar (MZN)</label>
+          <input type="number" class="input-field" id="recharge-amount" placeholder="Ex: 500" min="50" max="100000" inputmode="numeric">
+        </div>
+        <div class="quick-amounts">
+          ${[100,300,500,1000].map(a=>`<button class="quick-amt" onclick="setQuickAmt(${a})">${a}</button>`).join('')}
+        </div>
+
+        <div class="input-wrap">
+          <label class="input-label">Número de telefone</label>
+          <div class="input-prefix">
+            <span>🇲🇿 +258</span>
+            <input type="tel" id="recharge-phone" placeholder="84XXXXXXX" value="${escapeHtml(state.get('user').phone)}" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="input-wrap">
+          <label class="input-label">Comprovativo de Pagamento <span style="color:var(--red);">*</span></label>
+          <div id="comprovativo-area" onclick="document.getElementById('comprovativo-input').click()"
+            style="border:2px dashed var(--border);border-radius:12px;padding:1.25rem;text-align:center;cursor:pointer;background:#f8fafc;transition:.2s;"
+            onmouseover="this.style.borderColor='var(--blue-light)'" onmouseout="this.style.borderColor='var(--border)'">
+            <input type="file" id="comprovativo-input" accept="image/jpeg,image/png,image/gif,application/pdf"
+              style="display:none" onchange="previewComprovativo(this)">
+            <div id="comprovativo-placeholder">
+              <i class="fas fa-cloud-upload-alt" style="font-size:2rem;color:#94a3b8;"></i>
+              <div style="margin-top:.5rem;font-size:.85rem;color:var(--text-muted);">Clique para carregar imagem ou PDF</div>
+              <div style="font-size:.75rem;color:#94a3b8;margin-top:.25rem;">Máx. 5MB</div>
+            </div>
+            <div id="comprovativo-preview" style="display:none;"></div>
+          </div>
+        </div>
+
+        <div class="info-box green">
+          <i class="fas fa-check-circle"></i>
+          <p>Após enviar o pagamento, carregue o comprovativo e clique em Confirmar. O administrador irá verificar e activar o saldo.</p>
+        </div>
+
+        <button class="btn-primary" id="recharge-submit-btn" onclick="submitRecharge()">Enviar Pedido</button>
+        <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+      </div>
+    </div>`;
+}
+
+function previewComprovativo(input) {
+  const file = input.files[0];
+  if (!file) return;
+  // Validar tamanho (5MB)
+  if (file.size > 5 * 1024 * 1024) {
+    toast('Ficheiro demasiado grande (máx. 5MB)', 'error');
+    input.value = '';
+    return;
+  }
+  const preview = document.getElementById('comprovativo-preview');
+  const placeholder = document.getElementById('comprovativo-placeholder');
+  if (file.type.startsWith('image/')) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      preview.innerHTML = `<img src="${e.target.result}" style="max-width:100%;max-height:130px;border-radius:8px;object-fit:contain;">`;
+      preview.style.display = 'block';
+      placeholder.style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  } else {
+    preview.innerHTML = `<i class="fas fa-file-pdf" style="font-size:2rem;color:#ef4444;"></i><div style="margin-top:.4rem;font-size:.82rem;">${escapeHtml(file.name)}</div>`;
+    preview.style.display = 'block';
+    placeholder.style.display = 'none';
+  }
+}
+
+function setQuickAmt(val) {
+  const el = document.getElementById('recharge-amount');
+  if (el) {
+    el.value = val;
+    document.querySelectorAll('.quick-amt').forEach(b => {
+      b.classList.toggle('selected', parseInt(b.textContent) === val);
+    });
+  }
+}
+
+function submitRecharge() {
+  const amount = parseFloat(document.getElementById('recharge-amount')?.value);
+  const phone = (document.getElementById('recharge-phone')?.value||'').replace(/\s/g,'');
+  const file = document.getElementById('comprovativo-input')?.files[0];
+
+  // Validações (simulam server-side validation)
+  if (isNaN(amount) || amount < 50) { toast('Valor mínimo MZN 50', 'error'); return; }
+  if (amount > 500000) { toast('Valor máximo MZN 500.000', 'error'); return; }
+  if (!validatePhone(phone)) { toast('Número de telefone inválido', 'error'); return; }
+  if (!file) { toast('Por favor carregue o comprovativo de pagamento', 'error'); return; }
+  if (file.size > 5 * 1024 * 1024) { toast('Ficheiro demasiado grande (máx. 5MB)', 'error'); return; }
+
+  const btn = document.getElementById('recharge-submit-btn');
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> A processar...'; }
+
+  (async () => {
+    try {
+      const user = state.get('user');
+      if (!user || !user.id) { toast('Sessão expirada. Inicie sessão novamente.', 'error'); if (btn) { btn.disabled = false; btn.textContent = 'Enviar Pedido'; } return; }
+
+      // Backend: upload do comprovativo + criar depósito + transacção pendente
+      const deposit = await window.htxSync.submitDeposit(user.id, amount, file);
+      const pedidoId = deposit.id;
+
+      // Espelhar localmente para a UI continuar funcional
+      const freshUser = getUserByPhone(user.phone) || user;
+      freshUser.transactions = freshUser.transactions || [];
+      freshUser.transactions.push({
+        id: pedidoId,
+        type: 'recharge',
+        desc: `Recarga e-Mola — Aguarda verificação`,
+        amount: amount,
+        status: 'pending',
+        pending: true,
+        pedidoId: pedidoId,
+        date: new Date().toISOString()
+      });
+      saveUser(freshUser);
+      state.setDirect('user', freshUser);
+
+      writeAuditLog(null, freshUser.id, 'submit_recharge', { pedidoId, amount });
+      closeModal();
+      toast(`✅ Pedido enviado! Aguarda verificação do administrador.`, 'success');
+    } catch (err) {
+      console.error('submitRecharge', err);
+      toast('Erro ao enviar pedido: ' + (err?.message || 'tente novamente'), 'error');
+      if (btn) { btn.disabled = false; btn.textContent = 'Enviar Pedido'; }
+    }
+  })();
+}
+
+// ----- WITHDRAW MODAL -----
+function renderWithdrawModal() {
+  const user = state.get('user');
+  const hours = getWithdrawHours();
+  const now = new Date();
+  const hour = now.getHours();
+  const isTimeOk = hour >= hours.start && hour < hours.end;
+
+  // Calcular todas as restrições no "servidor"
+  let restrictions = [];
+  if (user.vipLevel === 0) restrictions.push('Activar um plano VIP para poder levantar.');
+  if (!isTimeOk) restrictions.push(`Levantamentos disponíveis das ${hours.start}h às ${hours.end}h.`);
+  if (user.lastWithdrawTs) {
+    const last = new Date(user.lastWithdrawTs);
+    const cycleStart = user.vipActivatedAt ? new Date(user.vipActivatedAt) : new Date(user.createdAt);
+    const msCycle = 24*60*60*1000;
+    const cyclesSince = Math.floor((now - cycleStart) / msCycle);
+    const currentCycleStart = new Date(cycleStart.getTime() + cyclesSince * msCycle);
+    if (last >= currentCycleStart) restrictions.push('Já efectuou um levantamento neste ciclo de 24h.');
+  }
+  const canWithdraw = restrictions.length === 0;
+  const discountPct = getWithdrawDiscount();
+
+  return `
+    <div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="modal-title">Levantar Fundos</div>
+        <div class="modal-sub">Saldo disponível: <strong>MZN ${fmt(user.balance)}</strong></div>
+
+        ${restrictions.length ? `
+          <div class="info-box red">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div>${restrictions.map(r=>`<div>• ${escapeHtml(r)}</div>`).join('')}</div>
+          </div>` : ''}
+
+        <div class="info-box green">
+          <i class="fas fa-info-circle"></i>
+          <p>Taxa de processamento: ${discountPct}% sobre o valor solicitado. Mínimo MZN 50.</p>
+        </div>
+
+        <div class="input-wrap">
+          <label class="input-label">Valor a levantar (MZN)</label>
+          <input type="number" id="withdraw-amount" class="input-field"
+            placeholder="Valor (MZN)" min="50" max="${user.balance}"
+            ${!canWithdraw?'disabled':''} oninput="updateWithdrawPreview()" inputmode="numeric">
+        </div>
+
+        <div id="withdraw-preview" style="display:none;" class="withdraw-preview">
+          <div class="row"><span>Valor solicitado</span><span id="prev-gross"></span></div>
+          <div class="row"><span>Taxa (${discountPct}%)</span><span id="prev-desc" style="color:var(--red);"></span></div>
+          <div class="row total"><span>Você recebe</span><span id="prev-net" style="color:var(--green-main);"></span></div>
+        </div>
+
+        <div class="input-wrap">
+          <label class="input-label">Número M-Pesa para receber</label>
+          <div class="input-prefix">
+            <span>🇲🇿 +258</span>
+            <input type="tel" id="withdraw-phone" placeholder="84XXXXXXX"
+              value="${escapeHtml(user.phone)}" ${!canWithdraw?'disabled':''} inputmode="numeric">
+          </div>
+        </div>
+
+        <button class="btn-primary" id="withdraw-submit-btn" onclick="submitWithdraw()" ${!canWithdraw?'disabled':''}>
+          Solicitar Levantamento
+        </button>
+        <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+      </div>
+    </div>`;
+}
+
+function updateWithdrawPreview() {
+  const val = parseFloat(document.getElementById('withdraw-amount')?.value||0);
+  const preview = document.getElementById('withdraw-preview');
+  if (!preview) return;
+  if (!val || val <= 0) { preview.style.display='none'; return; }
+  const { gross, discount, net } = calcWithdraw(val);
+  preview.style.display = 'block';
+  document.getElementById('prev-gross').textContent = `MZN ${fmt(gross)}`;
+  document.getElementById('prev-desc').textContent = `- MZN ${fmt(discount)}`;
+  document.getElementById('prev-net').textContent = `MZN ${fmt(net)}`;
+}
+
+function submitWithdraw() {
+  const user = state.get('user');
+  const amount = parseFloat(document.getElementById('withdraw-amount')?.value||0);
+  const phone = (document.getElementById('withdraw-phone')?.value||'').replace(/\s/g,'');
+
+  // Todas as validações no "servidor"
+  const errors = validateWithdraw(user, amount, phone);
+  if (errors.length) { toast(errors[0], 'error'); return; }
+
+  const btn = document.getElementById('withdraw-submit-btn');
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> A processar...'; }
+
+  // Re-ler utilizador do "servidor" para evitar race condition
+  const freshUser = getUserByPhone(user.phone);
+  if (!freshUser) { toast('Erro de sessão. Faça login novamente.', 'error'); return; }
+
+  // Revalidar com dados frescos
+  const freshErrors = validateWithdraw(freshUser, amount, phone);
+  if (freshErrors.length) {
+    toast(freshErrors[0], 'error');
+    if (btn) { btn.disabled = false; btn.textContent = 'Solicitar Levantamento'; }
+    return;
+  }
+
+  const { gross, discount, net, pct } = calcWithdraw(amount);
+
+  (async () => {
+    try {
+      // Persistir no banco PRIMEIRO (fonte de verdade)
+      const w = await window.htxSync.submitWithdrawDb(freshUser.id, gross, pct, discount, net, phone);
+
+      // Espelhar localmente
+      freshUser.balance -= gross;
+      freshUser.lastWithdrawTs = new Date().toISOString();
+      freshUser.transactions.push({
+        id: w.id, type: 'withdraw',
+        desc: `Levantamento M-Pesa — taxa ${pct}%`,
+        amount: -gross, netAmount: net, discountApplied: discount,
+        mpesaPhone: phone, status: 'pending', withdrawStatus: null,
+        date: new Date().toISOString(), pedidoId: w.id
+      });
+      saveUser(freshUser);
+      state.setDirect('user', freshUser);
+      await window.htxSync.pushProfile(freshUser);
+
+      writeAuditLog(null, freshUser.id, 'submit_withdraw', { amount: gross, net, phone });
+      closeModal();
+      toast(`✅ Pedido enviado! Irá receber MZN ${fmt(net)} em ${phone}.`, 'success');
+    } catch (err) {
+      console.error('submitWithdraw', err);
+      toast('Erro: ' + (err?.message || 'tente novamente'), 'error');
+      if (btn) { btn.disabled = false; btn.textContent = 'Solicitar Levantamento'; }
+    }
+  })();
+}
+
+// ----- CHANGE PASSWORD MODAL -----
+function renderChangePassModal() {
+  return `
+    <div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="modal-title">Alterar Senha</div>
+        <div class="modal-sub">Escolha uma senha forte com 6 ou mais caracteres</div>
+        <div class="input-wrap">
+          <label class="input-label">Senha Actual</label>
+          <div class="pass-wrap">
+            <input type="password" class="input-field" id="cp-old" placeholder="Senha actual" autocomplete="current-password">
+            <button class="pass-toggle" onclick="togglePassInput('cp-old',this)" type="button"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="input-wrap">
+          <label class="input-label">Nova Senha</label>
+          <div class="pass-wrap">
+            <input type="password" class="input-field" id="cp-new" placeholder="Nova senha (mín. 6 caracteres)" autocomplete="new-password">
+            <button class="pass-toggle" onclick="togglePassInput('cp-new',this)" type="button"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="input-wrap">
+          <label class="input-label">Confirmar Nova Senha</label>
+          <div class="pass-wrap">
+            <input type="password" class="input-field" id="cp-new2" placeholder="Repetir nova senha" autocomplete="new-password">
+            <button class="pass-toggle" onclick="togglePassInput('cp-new2',this)" type="button"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <button class="btn-primary" id="chpass-btn" onclick="submitChangePass()">Alterar Senha</button>
+        <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+      </div>
+    </div>`;
+}
+
+function togglePassInput(id, btn) {
+  const inp = document.getElementById(id);
+  if (!inp) return;
+  const isPass = inp.type === 'password';
+  inp.type = isPass ? 'text' : 'password';
+  btn.innerHTML = '<i class="fas fa-' + (isPass ? 'eye-slash' : 'eye') + '"></i>';
+}
+
+async function submitChangePass() {
+  const user = state.get('user');
+  const old = document.getElementById('cp-old')?.value;
+  const new1 = document.getElementById('cp-new')?.value;
+  const new2 = document.getElementById('cp-new2')?.value;
+
+  if (!old || !new1 || !new2) { toast('Preencha todos os campos', 'error'); return; }
+
+  const btn = document.getElementById('chpass-btn');
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> A verificar...'; }
+
+  // Verificar senha actual contra hash (server-side simulation)
+  const freshUser = getUserByPhone(user.phone);
+  const ok = await verifyPassword(old, freshUser.passwordHash);
+  if (!ok) {
+    toast('Senha actual incorrecta', 'error');
+    if (btn) { btn.disabled = false; btn.textContent = 'Alterar Senha'; }
+    return;
+  }
+  if (new1 !== new2) {
+    toast('As novas senhas não coincidem', 'error');
+    if (btn) { btn.disabled = false; btn.textContent = 'Alterar Senha'; }
+    return;
+  }
+  if (new1.length < 6) {
+    toast('A nova senha deve ter pelo menos 6 caracteres', 'error');
+    if (btn) { btn.disabled = false; btn.textContent = 'Alterar Senha'; }
+    return;
+  }
+
+  freshUser.passwordHash = await hashPassword(new1);
+  saveUser(freshUser);
+  writeAuditLog(null, freshUser.id, 'change_password', {});
+  closeModal();
+  toast('✅ Senha alterada com sucesso!', 'success');
+}
+
+// ----- INVEST INFO MODAL -----
+function renderInvestInfoModal() {
+  const data = state.get('modalData');
+  if (!data || !data.vip) return '';
+  const v = data.vip;
+  return `
+    <div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="modal-title">${v.emoji} ${escapeHtml(v.name)}</div>
+        <div class="modal-sub">Como activar este plano de investimento</div>
+        <div class="info-box blue">
+          <i class="fas fa-info-circle"></i>
+          <div>
+            Investimento: <strong>MZN ${fmt(v.unlockCost)}</strong><br>
+            Renda diária: <strong>MZN ${fmt(v.dailyProfit)}</strong><br>
+            Duração: <strong>${v.days} dias</strong><br>
+            Total estimado: <strong>MZN ${fmt(v.dailyProfit * v.days)}</strong>
+          </div>
+        </div>
+        <div style="background:#f8fafc;padding:1.1rem;border-radius:12px;margin-bottom:1rem;">
+          <div style="font-weight:700;margin-bottom:.6rem;font-family:var(--font-head);">Passos para activar:</div>
+          <div style="font-size:.88rem;line-height:2;">
+            1️⃣ Clique em <strong>Recarregar</strong><br>
+            2️⃣ Transfira MZN ${fmt(v.unlockCost)} para o número e-Mola<br>
+            3️⃣ Carregue o comprovativo<br>
+            4️⃣ O administrador activa o plano após confirmação<br>
+            5️⃣ A cada 24h pode coletar MZN ${fmt(v.dailyProfit)}
+          </div>
+        </div>
+        <button class="btn-primary" onclick="closeModal();openModal('recharge')">
+          Recarregar Agora
+        </button>
+        <button class="btn-secondary" onclick="closeModal()">Fechar</button>
+      </div>
+    </div>`;
+}
+
+function bindModalEvents() {
+  // Focar no primeiro input do modal ao abrir
+  setTimeout(() => {
+    const firstInput = document.querySelector('.modal-sheet input:not([type=file]):not([type=hidden])');
+    if (firstInput && !firstInput.disabled) firstInput.focus();
+  }, 100);
+}
+
+// =================================================================
+// SECÇÃO 13 — AUTENTICAÇÃO
+// =================================================================
+
+// Rate limiting simulado para login
+const _loginAttempts = {};
+function checkLoginRateLimit(phone) {
+  const now = Date.now();
+  if (!_loginAttempts[phone]) _loginAttempts[phone] = [];
+  // Janela de 15 minutos
+  _loginAttempts[phone] = _loginAttempts[phone].filter(t => now - t < 15 * 60 * 1000);
+  if (_loginAttempts[phone].length >= 5) {
+    const wait = Math.ceil((15*60*1000 - (now - _loginAttempts[phone][0])) / 60000);
+    return `Demasiadas tentativas. Aguarde ${wait} minuto(s).`;
+  }
+  _loginAttempts[phone].push(now);
+  return null;
+}
+
+function renderAuth() {
+  const tab = state.get('authTab');
+  return `
+    <div class="auth-bg">
+      <div class="auth-inner-card">
+        <div class="auth-logo-area">
+          <div class="auth-logo-icon">
+            <i class="fas fa-fire" style="color:#60a5fa;font-size:2rem;"></i>
+          </div>
+          <div class="auth-title">HTX</div>
+          <div class="auth-sub">Plataforma de Investimento Digital</div>
+        </div>
+
+        <div class="auth-tabs">
+          <button class="tab-btn ${tab==='login'?'active':''}" onclick="switchTab('login')">Entrar</button>
+          <button class="tab-btn ${tab==='register'?'active':''}" onclick="switchTab('register')">Cadastrar</button>
+        </div>
+
+        <div id="form-login" style="${tab!=='login'?'display:none':''}">
+          <div class="input-wrap">
+            <label class="input-label">Número de Telefone</label>
+            <div class="input-prefix">
+              <span>🇲🇿 +258</span>
+              <input type="tel" id="login-phone" placeholder="84XXXXXXX" autocomplete="tel" inputmode="numeric">
+            </div>
+          </div>
+          <div class="input-wrap">
+            <label class="input-label">Senha</label>
+            <div class="pass-wrap">
+              <input type="password" id="login-pass" class="input-field" placeholder="A sua senha" autocomplete="current-password">
+              <button class="pass-toggle" onclick="togglePassInput('login-pass',this)" type="button"><i class="fas fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="info-box blue" style="margin-bottom:1.25rem;">
+            <i class="fas fa-shield-alt"></i>
+            <p>A sua sessão é protegida com encriptação de ponta a ponta.</p>
+          </div>
+          <button class="btn-primary" id="login-btn" onclick="doLogin()">Entrar na Conta</button>
+        </div>
+
+        <div id="form-register" style="${tab!=='register'?'display:none':''}">
+          <div class="input-wrap">
+            <label class="input-label">Nome Completo</label>
+            <input id="reg-name" class="input-field" placeholder="O seu nome completo" autocomplete="name">
+          </div>
+          <div class="input-wrap">
+            <label class="input-label">Número de Telefone</label>
+            <div class="input-prefix">
+              <span>🇲🇿 +258</span>
+              <input type="tel" id="reg-phone" placeholder="84XXXXXXX" autocomplete="tel" inputmode="numeric">
+            </div>
+          </div>
+          <div class="input-wrap">
+            <label class="input-label">Senha</label>
+            <div class="pass-wrap">
+              <input type="password" id="reg-pass" class="input-field" placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+              <button class="pass-toggle" onclick="togglePassInput('reg-pass',this)" type="button"><i class="fas fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="input-wrap">
+            <label class="input-label">Confirmar Senha</label>
+            <div class="pass-wrap">
+              <input type="password" id="reg-pass2" class="input-field" placeholder="Repetir senha" autocomplete="new-password">
+              <button class="pass-toggle" onclick="togglePassInput('reg-pass2',this)" type="button"><i class="fas fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="input-wrap">
+            <label class="input-label">Código de Referência <span style="color:var(--text-muted);font-weight:400;">(opcional)</span></label>
+            <input id="reg-ref" class="input-field" placeholder="Ex: ABC123" style="text-transform:uppercase;" autocomplete="off">
+          </div>
+          <div class="info-box green" style="margin-bottom:1.25rem;">
+            <i class="fas fa-gift"></i>
+            <p>Quem o indicou recebe 10% de bónus no seu primeiro depósito!</p>
+          </div>
+          <button class="btn-primary" id="register-btn" onclick="doRegister()">Criar Conta Grátis</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+async function doLogin() {
+  const phone = (document.getElementById('login-phone')?.value||'').replace(/\s/g,'');
+  const pass = document.getElementById('login-pass')?.value||'';
+
+  if (!validatePhone(phone)) { toast('Número de telefone inválido', 'error'); return; }
+  if (!pass) { toast('Introduza a sua senha', 'error'); return; }
+
+  const rateErr = checkLoginRateLimit(phone);
+  if (rateErr) { toast(rateErr, 'error'); return; }
+
+  const btn = document.getElementById('login-btn');
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> A verificar...'; }
+
+  // === Supabase Auth ===
+  const { data, error } = await window.htxDB.auth.signInWithPassword({
+    email: window.phoneToEmail(phone),
+    password: pass
+  });
+  if (error || !data.session) {
+    const msg = (error && /Invalid/i.test(error.message))
+      ? 'Telefone ou senha incorrectos.'
+      : (error?.message || 'Falha ao iniciar sessão.');
+    toast(msg, 'error');
+    if (btn) { btn.disabled = false; btn.textContent = 'Entrar na Conta'; }
+    return;
+  }
+
+  // Carregar perfil do banco
+  const { data: prof } = await window.htxDB.from('profiles').select('*').eq('id', data.user.id).maybeSingle();
+  if (prof && prof.is_blocked) {
+    toast('Esta conta foi bloqueada. Contacte o suporte.', 'error');
+    await window.htxDB.auth.signOut();
+    if (btn) { btn.disabled = false; btn.textContent = 'Entrar na Conta'; }
+    return;
+  }
+
+  // Sincronizar com store local (mantém compatibilidade com o resto da app)
+  let user = getUserByPhone(phone);
+  if (!user) {
+    user = defaultUser(prof?.name || 'Utilizador', phone, '', prof?.referred_by || '');
+  }
+  user.id = data.user.id;
+  // Hidratar saldo + transacções do banco (fonte de verdade)
+  await window.htxSync.hydrateUser(user);
+  saveUser(user);
+  createSession(user);
+  localStorage.setItem('htx_user', JSON.stringify(user));
+  writeAuditLog(null, user.id, 'login', { phone });
+  state.setDirect('user', user);
+  state.set('screen', 'home');
+}
+
+async function doRegister() {
+  const name = (document.getElementById('reg-name')?.value||'').trim();
+  const phone = (document.getElementById('reg-phone')?.value||'').replace(/\s/g,'');
+  const pass = document.getElementById('reg-pass')?.value||'';
+  const pass2 = document.getElementById('reg-pass2')?.value||'';
+  const ref = (document.getElementById('reg-ref')?.value||'').toUpperCase().trim();
+
+  if (!validateName(name)) { toast('Nome inválido (mínimo 2 caracteres)', 'error'); return; }
+  if (!validatePhone(phone)) { toast('Número de telefone inválido', 'error'); return; }
+  if (!validatePassword(pass)) { toast('A senha deve ter pelo menos 6 caracteres', 'error'); return; }
+  if (pass !== pass2) { toast('As senhas não coincidem', 'error'); return; }
+
+  const btn = document.getElementById('register-btn');
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> A criar conta...'; }
+
+  // === Supabase signUp ===
+  const { data, error } = await window.htxDB.auth.signUp({
+    email: window.phoneToEmail(phone),
+    password: pass,
+    options: { data: { name, phone, referred_by: ref || null } }
+  });
+  if (error || !data.user) {
+    const msg = /registered|exists/i.test(error?.message || '')
+      ? 'Este número já tem uma conta registada.'
+      : (error?.message || 'Falha ao criar conta.');
+    toast(msg, 'error');
+    if (btn) { btn.disabled = false; btn.textContent = 'Criar Conta Grátis'; }
+    return;
+  }
+
+  // O trigger handle_new_user já criou o perfil. Ler para obter referral_code.
+  const { data: prof } = await window.htxDB.from('profiles').select('*').eq('id', data.user.id).maybeSingle();
+
+  const newUser = defaultUser(name, phone, '', ref);
+  newUser.id = data.user.id;
+  if (prof?.referral_code) newUser.referralCode = prof.referral_code;
+  newUser.referredBy = ref || '';
+
+  // Equipa local + registo no banco (tabela referrals)
+  if (ref) {
+    const referrer = getAllUsers().find(u => u.referralCode === ref);
+    if (referrer) {
+      referrer.team = referrer.team || [];
+      referrer.team.push({ phone, name, joinedAt: new Date().toISOString(), firstDepositAt: null });
+      saveUser(referrer);
+      if (referrer.id) await window.htxSync.recordReferral(referrer.id, newUser.id);
+    } else {
+      // Procurar o referrer no banco pelo referral_code
+      try {
+        const { data: refProf } = await window.htxDB.from('profiles').select('id').eq('referral_code', ref).maybeSingle();
+        if (refProf?.id) await window.htxSync.recordReferral(refProf.id, newUser.id);
+      } catch(e) {}
+    }
+  }
+
+  saveUser(newUser);
+  createSession(newUser);
+  localStorage.setItem('htx_user', JSON.stringify(newUser));
+  writeAuditLog(null, newUser.id, 'register', { phone, referredBy: newUser.referredBy });
+
+  state.setDirect('user', newUser);
+  state.set('screen', 'home');
+  toast('✅ Conta criada com sucesso! Bem-vindo à HTX.', 'success');
+}
+
+
+function switchTab(tab) {
+  state.setDirect('authTab', tab);
+  render();
+}
+
+function bindAuthEvents() {
+  document.getElementById('login-pass')?.addEventListener('keypress', e => {
+    if (e.key === 'Enter') doLogin();
+  });
+  document.getElementById('reg-pass2')?.addEventListener('keypress', e => {
+    if (e.key === 'Enter') doRegister();
+  });
+  document.getElementById('reg-ref')?.addEventListener('input', e => {
+    e.target.value = e.target.value.toUpperCase();
+  });
+}
+
+function bindAppEvents() {}
+
+// =================================================================
+// SECÇÃO 14 — ADMIN PANEL
+// =================================================================
+
+let adminLoggedIn = false;
+let currentAdmin = null;
+let adminTab = 'dashboard';
+let adminUserSearch = '';
+let selectedAdminUserPhone = null;
+let _adminRateLimit = {};
+
+// Gesture: 5 toques no logo
+let _adminTapCount = 0;
+function addAdminGesture() {
+  const logo = document.getElementById('logo-tap');
+  if (!logo) return;
+  logo.onclick = (e) => {
+    e.stopPropagation();
+    _adminTapCount++;
+    clearTimeout(_adminTapCount._timer);
+    _adminTapCount._timer = setTimeout(() => { _adminTapCount = 0; }, 2000);
+    if (_adminTapCount >= 5) { _adminTapCount = 0; openAdminPanel(); }
+  };
+}
+
+// Rate limiting para login admin
+function checkAdminRateLimit(phone) {
+  const now = Date.now();
+  if (!_adminRateLimit[phone]) _adminRateLimit[phone] = [];
+  _adminRateLimit[phone] = _adminRateLimit[phone].filter(t => now - t < 15*60*1000);
+  if (_adminRateLimit[phone].length >= 5) return 'Demasiadas tentativas. Aguarde 15 minutos.';
+  _adminRateLimit[phone].push(now);
+  return null;
+}
+
+async function openAdminPanel() {
+  if (!adminLoggedIn) {
+    const phone = prompt('🔐 Acesso Administrador\nTelefone (ex: 872344381):');
+    if (!phone) return;
+    const cleanPhone = phone.replace(/\D/g,'');
+
+    const rateErr = checkAdminRateLimit(cleanPhone);
+    if (rateErr) { toast(rateErr, 'error'); return; }
+
+    const pass = prompt('Senha de administrador:');
+    if (!pass) return;
+
+    const admin = await verifyAdmin(cleanPhone, pass);
+    if (!admin) {
+      toast('Credenciais inválidas.', 'error');
+      writeAuditLog(null, null, 'admin_login_failed', { phone: cleanPhone });
+      return;
+    }
+    adminLoggedIn = true;
+    currentAdmin = admin;
+    sessionStorage.setItem('htx_admin_session', JSON.stringify({ id: admin.id, phone: admin.phone, role: admin.role }));
+    writeAuditLog(admin.id, null, 'admin_login', { phone: cleanPhone });
+  }
+
+  document.getElementById('admin-overlay').style.display = 'block';
+
+  // Activar Realtime para o painel admin
+  if (window.htxRealtime) {
+    window.htxRealtime.subscribeAdmin(
+      // Novo depósito → refrescar lista se o tab estiver activo
+      (dep) => {
+        if (adminTab === 'recargas' || adminTab === 'dashboard') renderAdminPanel();
+      },
+      // Novo levantamento
+      (w) => {
+        if (adminTab === 'levantamentos' || adminTab === 'dashboard') renderAdminPanel();
+      },
+      // Actualização de perfil → refrescar se necessário
+      (prof) => {
+        if (adminTab === 'utilizadores' || adminTab === 'dashboard') renderAdminPanel();
+      }
+    );
+  }
+
+  renderAdminPanel();
+}
+
+function closeAdminPanel() {
+  document.getElementById('admin-overlay').style.display = 'none';
+  adminLoggedIn = false;
+  currentAdmin = null;
+  selectedAdminUserPhone = null;
+  adminTab = 'dashboard';
+  sessionStorage.removeItem('htx_admin_session');
+  // Encerrar subscrição do admin
+  if (window.htxRealtime) window.htxRealtime.unsubscribeAll();
+  // Reactivar subscrição do utilizador (se ainda estiver em sessão)
+  const u = state.get('user');
+  if (u && u.id && window.htxRealtime) window.htxRealtime.subscribeUser(u.id);
+}
+
+function setAdminTab(tab) {
+  adminTab = tab;
+  renderAdminPanel();
+}
+
+async function renderAdminPanel() {
+  const overlay = document.getElementById('admin-overlay');
+  if (!overlay) return;
+  const content = await renderAdminContent();
+  overlay.innerHTML = `
+    <div class="admin-overlay-bg" onclick="if(event.target===this)closeAdminPanel()">
+      <div class="admin-panel">
+        <div class="admin-header">
+          <div class="admin-header-top">
+            <div class="admin-title">
+              🛡️ Admin HTX
+              <span class="admin-badge-role">${currentAdmin?.role === 'super' ? 'SUPER' : 'ADMIN'}</span>
+            </div>
+            <button class="admin-close-btn" onclick="closeAdminPanel()">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="admin-nav">${renderAdminNav()}</div>
+        </div>
+        <div class="admin-section">${content}</div>
+      </div>
+    </div>`;
+}
+
+function renderAdminNav() {
+  const tabs = [
+    { id:'dashboard',       label:'📊 Dashboard' },
+    { id:'recargas',        label:'💳 Recargas' },
+    { id:'levantamentos',   label:'💸 Levantamentos' },
+    { id:'users',           label:'👥 Utilizadores' },
+    { id:'userdetail',      label:'👤 Utilizador' },
+    { id:'config',          label:'⚙️ Config' },
+    { id:'auditlogs',       label:'📋 Auditoria' }
+  ];
+  if (currentAdmin?.role === 'super') {
+    tabs.push({ id:'admins', label:'🔐 Admins' });
+  }
+  return tabs.map(t =>
+    `<button class="admin-nav-btn ${adminTab===t.id?'active':''}" onclick="setAdminTab('${t.id}')">${t.label}</button>`
+  ).join('');
+}
+
+async function renderAdminContent() {
+  if (adminTab === 'dashboard')     return renderAdminDashboard();
+  if (adminTab === 'recargas')      return renderAdminRecargas();
+  if (adminTab === 'levantamentos') return renderAdminLevantamentos();
+  if (adminTab === 'users')         return renderAdminUsersList();
+  if (adminTab === 'userdetail')    return renderAdminUserDetail();
+  if (adminTab === 'config')        return renderAdminConfig();
+  if (adminTab === 'auditlogs')     return await renderAdminAuditLogs();
+  if (adminTab === 'admins' && currentAdmin?.role === 'super') return await renderAdminAdmins();
+  return '<div class="admin-empty">Secção não disponível.</div>';
+}
+
+// --- Dashboard ---
+function renderAdminDashboard() {
+  const users = getAllUsers();
+  const totalBalance = users.reduce((s,u) => s+(u.balance||0), 0);
+  const totalRecharge = users.reduce((s,u) => s+(u.rechargeTotal||0), 0);
+  const totalProfit = users.reduce((s,u) => s+(u.totalProfit||0), 0);
+  const vipCount = users.filter(u => (u.vipLevel||0) > 0).length;
+  const blockedCount = users.filter(u => u.isBlocked).length;
+  const pendingRec = 0; // contagem ao vivo agora na aba Recargas
+  const pendingWithdraw = 0; // contagem ao vivo agora na aba Levantamentos
+
+  return `
+    <div class="admin-card">
+      <div class="admin-card-title"><i class="fas fa-chart-pie"></i> Visão Geral</div>
+      <div class="admin-stat-grid">
+        <div class="admin-stat"><div class="admin-stat-val">${users.length}</div><div class="admin-stat-lbl">Utilizadores</div></div>
+        <div class="admin-stat"><div class="admin-stat-val">${vipCount}</div><div class="admin-stat-lbl">VIP Activos</div></div>
+        <div class="admin-stat"><div class="admin-stat-val">${blockedCount}</div><div class="admin-stat-lbl">Bloqueados</div></div>
+        <div class="admin-stat"><div class="admin-stat-val" style="font-size:.9rem;">MZN ${fmt(totalBalance)}</div><div class="admin-stat-lbl">Saldo Total</div></div>
+        <div class="admin-stat"><div class="admin-stat-val" style="font-size:.9rem;">MZN ${fmt(totalRecharge)}</div><div class="admin-stat-lbl">Total Recargas</div></div>
+        <div class="admin-stat"><div class="admin-stat-val" style="font-size:.9rem;">MZN ${fmt(totalProfit)}</div><div class="admin-stat-lbl">Lucros Pagos</div></div>
+      </div>
+    </div>
+    <div class="admin-card" style="border:1px solid rgba(245,158,11,0.3);">
+      <div class="admin-card-title"><i class="fas fa-clock" style="color:#f59e0b;"></i> Pendentes</div>
+      <div style="display:flex;gap:1rem;">
+        <div style="flex:1;background:#0f172a;border-radius:12px;padding:.9rem;text-align:center;cursor:pointer;" onclick="setAdminTab('recargas')">
+          <div style="font-size:1.8rem;font-weight:800;color:#f59e0b;font-family:var(--font-head);">${pendingRec}</div>
+          <div style="font-size:.75rem;color:rgba(255,255,255,0.45);">Recargas</div>
+        </div>
+        <div style="flex:1;background:#0f172a;border-radius:12px;padding:.9rem;text-align:center;cursor:pointer;" onclick="setAdminTab('levantamentos')">
+          <div style="font-size:1.8rem;font-weight:800;color:#6366f1;font-family:var(--font-head);">${pendingWithdraw}</div>
+          <div style="font-size:.75rem;color:rgba(255,255,255,0.45);">Levantamentos</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// --- Recargas ---
+async function renderAdminRecargas() {
+  let pedidos = [];
+  try { pedidos = await window.htxSync.adminListDeposits(); }
+  catch(e) { return `<div class="admin-card"><div class="admin-empty">Erro ao carregar (verifique se está admin no banco).</div></div>`; }
+
+  return `
+    <div class="admin-card">
+      <div class="admin-card-title"><i class="fas fa-credit-card"></i> Pedidos de Recarga (${pedidos.length})</div>
+      ${pedidos.length === 0 ? '<div class="admin-empty">Nenhum pedido ainda.</div>' :
+        pedidos.map(p => {
+          const name = p.profiles?.name || 'Utilizador';
+          const phone = p.profiles?.phone || '';
+          const isImg = p.proof_url && /\.(jpe?g|png|gif|webp)$/i.test(p.proof_url);
+          return `
+          <div class="admin-recarga-row">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.4rem;">
+              <div>
+                <div style="font-weight:700;font-size:.9rem;">${escapeHtml(name)}</div>
+                <div style="font-size:.75rem;color:rgba(255,255,255,0.45);">+258 ${escapeHtml(phone)}</div>
+              </div>
+              <span class="admin-pill ${p.status==='approved'?'green':p.status==='rejected'?'red':''}">
+                ${p.status==='pending'?'⏳ Pendente':p.status==='approved'?'✅ Aprovado':'❌ Rejeitado'}
+              </span>
+            </div>
+            <div style="font-size:.83rem;color:rgba(255,255,255,0.65);margin-bottom:.4rem;">
+              MZN ${fmt(p.amount)} via ${escapeHtml(p.method||'e-Mola')} — ${new Date(p.created_at).toLocaleString('pt-MZ')}
+            </div>
+            ${p.proof_url
+              ? (isImg
+                  ? `<img src="${escapeHtml(p.proof_url)}" style="max-width:100%;max-height:90px;border-radius:8px;margin-bottom:.5rem;cursor:pointer;object-fit:cover;" onclick="adminZoomImg('${escapeHtml(p.proof_url)}')">`
+                  : `<div style="margin-bottom:.5rem;"><a href="${escapeHtml(p.proof_url)}" target="_blank" style="color:#6366f1;font-size:.82rem;"><i class="fas fa-file"></i> Ver comprovativo</a></div>`)
+              : ''}
+            ${p.status === 'pending' ? `
+              <div style="display:flex;gap:.5rem;">
+                <button class="admin-btn green sm" onclick="adminAprovarRecarga('${escapeHtml(p.id)}')">
+                  <i class="fas fa-check"></i> Aprovar
+                </button>
+                <button class="admin-btn red sm" onclick="adminRejeitarRecarga('${escapeHtml(p.id)}')">
+                  <i class="fas fa-times"></i> Rejeitar
+                </button>
+              </div>` : ''}
+          </div>`;
+        }).join('')}
+    </div>`;
+}
+
+function adminZoomImg(url) {
+  if (!url) return;
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.94);z-index:9999;display:flex;align-items:center;justify-content:center;padding:1rem;cursor:zoom-out;';
+  overlay.innerHTML = `<img src="${url}" style="max-width:100%;max-height:92vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.5);">`;
+  overlay.onclick = () => overlay.remove();
+  document.body.appendChild(overlay);
+}
+
+async function adminAprovarRecarga(depositId) {
+  try {
+    const { error } = await window.htxSync.adminApproveDeposit(depositId);
+    if (error) throw error;
+    writeAuditLog(currentAdmin?.id, null, 'approve_recharge', { depositId });
+    toast('✅ Recarga aprovada e saldo actualizado!', 'success');
+    renderAdminPanel();
+  } catch(e) { toast('Erro: ' + (e.message||'falhou'), 'error'); }
+}
+
+async function adminRejeitarRecarga(depositId) {
+  if (!confirm('Rejeitar este pedido de recarga?')) return;
+  try {
+    const { error } = await window.htxSync.adminRejectDeposit(depositId);
+    if (error) throw error;
+    writeAuditLog(currentAdmin?.id, null, 'reject_recharge', { depositId });
+    toast('❌ Pedido rejeitado.', 'info');
+    renderAdminPanel();
+  } catch(e) { toast('Erro: ' + (e.message||'falhou'), 'error'); }
+}
+
+// --- Levantamentos ---
+async function renderAdminLevantamentos() {
+  let requests = [];
+  try { requests = await window.htxSync.adminListWithdrawals(); }
+  catch(e) { return `<div class="admin-card"><div class="admin-empty">Erro ao carregar.</div></div>`; }
+
+  return `
+    <div class="admin-card">
+      <div class="admin-card-title"><i class="fas fa-money-bill-wave"></i> Levantamentos Pendentes (${requests.length})</div>
+      ${requests.length === 0 ? '<div class="admin-empty">Nenhum levantamento pendente.</div>' :
+        requests.map(r => {
+          const name = r.profiles?.name || 'Utilizador';
+          const phone = r.profiles?.phone || '';
+          return `
+          <div class="admin-recarga-row">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.4rem;">
+              <div>
+                <div style="font-weight:700;font-size:.9rem;">${escapeHtml(name)}</div>
+                <div style="font-size:.75rem;color:rgba(255,255,255,0.45);">+258 ${escapeHtml(phone)}</div>
+              </div>
+              <span class="admin-pill">⏳ Pendente</span>
+            </div>
+            <div style="font-size:.83rem;color:rgba(255,255,255,0.65);margin-bottom:.35rem;">
+              Valor: MZN ${fmt(r.gross_amount)} | M-Pesa: ${escapeHtml(r.payout_phone||phone)} | Líquido: <strong style="color:#10b981;">MZN ${fmt(r.net_amount)}</strong>
+            </div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,0.35);margin-bottom:.5rem;">
+              ${new Date(r.created_at).toLocaleString('pt-MZ')}
+            </div>
+            <div style="display:flex;gap:.5rem;">
+              <button class="admin-btn green sm" onclick="adminPagarLevantamento('${escapeHtml(r.id)}')">
+                <i class="fas fa-check"></i> Pago
+              </button>
+              <button class="admin-btn red sm" onclick="adminRejeitarLevantamento('${escapeHtml(r.id)}')">
+                <i class="fas fa-times"></i> Rejeitar
+              </button>
+            </div>
+          </div>`;
+        }).join('')}
+    </div>`;
+}
+
+async function adminPagarLevantamento(wId) {
+  try {
+    const { error } = await window.htxSync.adminPayWithdrawal(wId);
+    if (error) throw error;
+    writeAuditLog(currentAdmin?.id, null, 'pay_withdrawal', { wId });
+    toast('✅ Levantamento marcado como pago.', 'success');
+    renderAdminPanel();
+  } catch(e) { toast('Erro: ' + (e.message||'falhou'), 'error'); }
+}
+
+async function adminRejeitarLevantamento(wId) {
+  if (!confirm('Rejeitar este levantamento e devolver o saldo?')) return;
+  try {
+    const { error } = await window.htxSync.adminRejectWithdrawal(wId);
+    if (error) throw error;
+    writeAuditLog(currentAdmin?.id, null, 'reject_withdrawal', { wId });
+    toast('❌ Levantamento rejeitado. Saldo devolvido.', 'info');
+    renderAdminPanel();
+  } catch(e) { toast('Erro: ' + (e.message||'falhou'), 'error'); }
+}
+
+// --- Utilizadores ---
+function renderAdminUsersList() {
+  const users = getAllUsers();
+  const filtered = users.filter(u =>
+    u.name.toLowerCase().includes(adminUserSearch.toLowerCase()) ||
+    (u.phone||'').includes(adminUserSearch)
+  );
+  filtered.sort((a,b) => new Date(b.createdAt||0) - new Date(a.createdAt||0));
+
+  return `
+    <div class="admin-card">
+      <div class="admin-card-title"><i class="fas fa-users"></i> Utilizadores (${filtered.length} / ${users.length})</div>
+      <input class="admin-input" id="admin-user-search" placeholder="Pesquisar por nome ou telefone..."
+        value="${escapeHtml(adminUserSearch)}" oninput="adminUserSearchChanged(this.value)" style="margin-bottom:1rem;">
+      ${filtered.map(u => `
+        <div class="admin-user-row" onclick="selectUserForDetail('${escapeHtml(u.phone)}')">
+          <div>
+            <div class="admin-user-name">${escapeHtml(u.name)} ${u.isBlocked?'<span style="color:#f87171;font-size:.72rem;">[BLOQUEADO]</span>':''}</div>
+            <div class="admin-user-phone">+258 ${escapeHtml(u.phone)} · VIP ${u.vipLevel||0}</div>
+          </div>
+          <div class="admin-user-bal">MZN ${fmt(u.balance)}</div>
+        </div>`).join('') || '<div class="admin-empty">Nenhum utilizador encontrado.</div>'}
+    </div>`;
+}
+
+function adminUserSearchChanged(val) {
+  adminUserSearch = val;
+  renderAdminPanel();
+}
+
+function selectUserForDetail(phone) {
+  selectedAdminUserPhone = phone;
+  adminTab = 'userdetail';
+  renderAdminPanel();
+}
+
+// --- Detalhe do Utilizador ---
+function renderAdminUserDetail() {
+  if (!selectedAdminUserPhone) {
+    return `<div class="admin-card"><div class="admin-card-title">👤 Detalhes</div><div class="admin-empty">Seleccione um utilizador na lista.</div></div>`;
+  }
+  const user = getUserByPhone(selectedAdminUserPhone);
+  if (!user) return `<div class="admin-card"><div class="admin-empty">Utilizador não encontrado.</div></div>`;
+
+  const vip = getVIPPlans().find(v=>v.level===user.vipLevel) || getVIPPlans()[0];
+  const collect = getPendingCollect(user);
+  const nextCollectDate = user.lastCollectDate
+    ? new Date(new Date(user.lastCollectDate).getTime() + 24*60*60*1000)
+    : (user.vipActivatedAt ? new Date(new Date(user.vipActivatedAt).getTime() + 24*60*60*1000) : null);
+
+  return `
+    <div class="admin-card">
+      <div class="admin-card-title"><i class="fas fa-user-circle"></i> ${escapeHtml(user.name)}</div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1rem;font-size:.83rem;">
+        <div><span style="color:rgba(255,255,255,0.45);">Telefone</span><br><strong>+258 ${escapeHtml(user.phone)}</strong></div>
+        <div><span style="color:rgba(255,255,255,0.45);">Saldo</span><br><strong style="color:#10b981;">MZN ${fmt(user.balance)}</strong></div>
+        <div><span style="color:rgba(255,255,255,0.45);">Total Recargas</span><br><strong>MZN ${fmt(user.rechargeTotal||0)}</strong></div>
+        <div><span style="color:rgba(255,255,255,0.45);">Lucro Total</span><br><strong>MZN ${fmt(user.totalProfit||0)}</strong></div>
+        <div><span style="color:rgba(255,255,255,0.45);">Plano VIP</span><br><strong>${escapeHtml(vip.name)}</strong></div>
+        <div><span style="color:rgba(255,255,255,0.45);">Equipa</span><br><strong>${(user.team||[]).length} membros</strong></div>
+        <div><span style="color:rgba(255,255,255,0.45);">Renda/dia</span><br><strong>${user.customDailyProfit !== undefined && user.customDailyProfit !== null ? `MZN ${fmt(user.customDailyProfit)} (personalizada)` : `MZN ${fmt(vip.dailyProfit)}`}</strong></div>
+        <div><span style="color:rgba(255,255,255,0.45);">Status</span><br><strong style="color:${user.isBlocked?'#f87171':'#34d399'}">${user.isBlocked?'Bloqueado':'Activo'}</strong></div>
+        <div><span style="color:rgba(255,255,255,0.45);">Última Coleta</span><br><strong style="font-size:.78rem;">${user.lastCollectDate ? new Date(user.lastCollectDate).toLocaleString('pt-MZ') : 'Nunca'}</strong></div>
+        <div><span style="color:rgba(255,255,255,0.45);">Próxima Coleta</span><br><strong style="font-size:.78rem;">${nextCollectDate ? nextCollectDate.toLocaleString('pt-MZ') : '—'}</strong></div>
+      </div>
+
+      <div class="admin-divider"></div>
+      <div class="admin-card-title">⚙️ Acções Rápidas</div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem;">
+        <button class="admin-btn ${user.isBlocked?'green':'red'} sm" onclick="adminToggleBlock('${escapeHtml(user.phone)}')">
+          <i class="fas fa-${user.isBlocked?'unlock':'ban'}"></i> ${user.isBlocked?'Desbloquear':'Bloquear'}
+        </button>
+        <button class="admin-btn gold sm" onclick="adminResetCollect('${escapeHtml(user.phone)}')">
+          <i class="fas fa-redo"></i> Reset Ciclo
+        </button>
+      </div>
+
+      <div class="admin-card-title" style="margin-top:1rem;">📊 Alterar Nível VIP</div>
+      <select id="admin-vip-level" class="admin-select">
+        ${getVIPPlans().map(v => `<option value="${v.level}" ${user.vipLevel===v.level?'selected':''}>${v.name} (Nível ${v.level})</option>`).join('')}
+      </select>
+      <button class="admin-btn purple" onclick="adminSetVipLevel('${escapeHtml(user.phone)}')">
+        <i class="fas fa-crown"></i> Actualizar Plano VIP
+      </button>
+
+      <div class="admin-card-title" style="margin-top:1rem;">💰 Renda Diária Personalizada</div>
+      <input type="number" id="admin-custom-profit" class="admin-input"
+        placeholder="Ex: 500 (deixar vazio para usar do plano)"
+        value="${user.customDailyProfit !== undefined && user.customDailyProfit !== null ? user.customDailyProfit : ''}">
+      <button class="admin-btn purple" onclick="adminSetCustomProfit('${escapeHtml(user.phone)}')">
+        <i class="fas fa-edit"></i> Definir Renda Personalizada
+      </button>
+
+      <div class="admin-divider"></div>
+      <div class="admin-card-title">✏️ Editar Dados</div>
+      <label class="admin-label">Nome</label>
+      <input type="text" id="edit-name" class="admin-input" value="${escapeHtml(user.name)}" placeholder="Nome completo">
+      <label class="admin-label">Nova Senha (opcional)</label>
+      <input type="password" id="edit-password" class="admin-input" placeholder="Deixar em branco para não alterar" autocomplete="new-password">
+      <button class="admin-btn purple" onclick="adminSaveUserChanges('${escapeHtml(user.phone)}')">
+        <i class="fas fa-save"></i> Guardar Alterações
+      </button>
+
+      <div class="admin-divider"></div>
+      <div class="admin-card-title">📜 Transacções (${(user.transactions||[]).length})</div>
+      ${(user.transactions||[]).slice().reverse().slice(0,30).map(tx => `
+        <div class="admin-tx-row">
+          <div style="flex:1;min-width:0;">
+            <div>${escapeHtml(tx.desc||'')}</div>
+            <div style="color:rgba(255,255,255,0.35);font-size:.72rem;">${new Date(tx.date).toLocaleString('pt-MZ')}</div>
+          </div>
+          <div style="color:${(tx.amount||0)>0?'#10b981':'#f87171'};font-weight:700;flex-shrink:0;">
+            ${(tx.amount||0)>0?'+':''}MZN ${fmt(Math.abs(tx.amount||0))}
+          </div>
+        </div>`).join('') || '<div class="admin-empty">Sem transacções.</div>'}
+    </div>`;
+}
+
+async function adminSetVipLevel(phone) {
+  const user = getUserByPhone(phone);
+  if (!user) return;
+  const newLevel = parseInt(document.getElementById('admin-vip-level').value);
+  const oldLevel = user.vipLevel;
+  user.vipLevel = newLevel;
+  if (newLevel > 0 && oldLevel === 0) {
+    user.vipActivatedAt = new Date().toISOString();
+    user.lastCollectDate = null;
+  } else if (newLevel === 0) {
+    user.vipActivatedAt = null;
+    user.customDailyProfit = undefined;
+  }
+  saveUser(user);
+  // Persistir no banco
+  if (user.id) {
+    try {
+      const { error } = await window.htxSync.adminSetVipLevel(user.id, newLevel);
+      if (error) throw error;
+    } catch(e) { toast('Aviso: VIP local actualizado, banco falhou: ' + (e.message||''), 'error'); }
+  }
+  writeAuditLog(currentAdmin?.id, user.id, 'set_vip_level', { oldLevel, newLevel });
+  toast(`VIP actualizado para ${getVIPPlans().find(v=>v.level===newLevel)?.name}`, 'success');
+  renderAdminPanel();
+}
+
+function adminSetCustomProfit(phone) {
+  const user = getUserByPhone(phone);
+  if (!user) return;
+  const val = document.getElementById('admin-custom-profit')?.value;
+  if (val === '' || val === null || val === undefined) {
+    user.customDailyProfit = undefined;
+    toast('Renda personalizada removida — usando valor do plano.', 'info');
+  } else {
+    const num = parseFloat(val);
+    if (isNaN(num) || num < 0) { toast('Valor inválido', 'error'); return; }
+    user.customDailyProfit = num;
+    toast(`Renda personalizada: MZN ${fmt(num)}/dia`, 'success');
+  }
+  saveUser(user);
+  writeAuditLog(currentAdmin?.id, user.id, 'set_custom_profit', { value: user.customDailyProfit });
+  renderAdminPanel();
+}
+
+function adminResetCollect(phone) {
+  const user = getUserByPhone(phone);
+  if (!user) return;
+  user.lastCollectDate = null;
+  if (user.vipActivatedAt) user.vipActivatedAt = new Date().toISOString();
+  saveUser(user);
+  writeAuditLog(currentAdmin?.id, user.id, 'reset_collect_cycle', {});
+  toast('✅ Ciclo de coleta reiniciado!', 'success');
+  renderAdminPanel();
+}
+
+async function adminToggleBlock(phone) {
+  const user = getUserByPhone(phone);
+  if (!user) return;
+  if (user.isBlocked === false || !user.isBlocked) {
+    if (!confirm(`Bloquear a conta de ${user.name}?`)) return;
+  }
+  user.isBlocked = !user.isBlocked;
+  saveUser(user);
+  // Se o utilizador está em sessão e foi bloqueado, fazer logout
+  if (user.isBlocked && state.get('user')?.phone === phone) {
+    doLogout();
+  }
+  writeAuditLog(currentAdmin?.id, user.id, user.isBlocked?'block_user':'unblock_user', {});
+  toast(`Utilizador ${user.isBlocked?'bloqueado':'desbloqueado'}!`, 'info');
+  renderAdminPanel();
+}
+
+async function adminSaveUserChanges(phone) {
+  const user = getUserByPhone(phone);
+  if (!user) return;
+  const newName = (document.getElementById('edit-name')?.value||'').trim();
+  const newPass = document.getElementById('edit-password')?.value||'';
+  if (newName && newName.length >= 2) user.name = newName;
+  if (newPass) {
+    if (newPass.length < 6) { toast('A senha deve ter pelo menos 6 caracteres', 'error'); return; }
+    user.passwordHash = await hashPassword(newPass);
+  }
+  saveUser(user);
+  writeAuditLog(currentAdmin?.id, user.id, 'edit_user', { nameChanged: !!newName, passwordChanged: !!newPass });
+  toast('✅ Dados actualizados!', 'success');
+  renderAdminPanel();
+}
+
+// --- Configurações ---
+function renderAdminConfig() {
+  const hours = getWithdrawHours();
+  const discount = getWithdrawDiscount();
+  const emolaNum = getEmolaNumber();
+  const emolaName = getEmolaName();
+  const waNum = getPlatformConfig('whatsapp_number', '258840000000');
+  const plans = getVIPPlans();
+
+  return `
+    <div class="admin-card">
+      <div class="admin-card-title"><i class="fas fa-clock"></i> Horário de Levantamentos</div>
+      <div style="display:flex;gap:1rem;">
+        <div style="flex:1;">
+          <label class="admin-label">Início (hora 0-23)</label>
+          <input type="number" id="wh-start" class="admin-input" value="${hours.start}" min="0" max="23">
+        </div>
+        <div style="flex:1;">
+          <label class="admin-label">Fim (hora 0-23)</label>
+          <input type="number" id="wh-end" class="admin-input" value="${hours.end}" min="0" max="23">
+        </div>
+      </div>
+      <button class="admin-btn green" onclick="saveWithdrawHours()">
+        <i class="fas fa-save"></i> Salvar Horário
+      </button>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card-title"><i class="fas fa-percent"></i> Taxa sobre Levantamentos (%)</div>
+      <input type="number" id="discount-percent" class="admin-input" value="${discount}" step="0.5" min="0" max="100">
+      <button class="admin-btn green" onclick="saveDiscount()">
+        <i class="fas fa-save"></i> Salvar Taxa
+      </button>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card-title"><i class="fas fa-mobile-alt"></i> Dados de Pagamento (e-Mola)</div>
+      <label class="admin-label">Número e-Mola</label>
+      <input type="tel" id="emola-number" class="admin-input" value="${escapeHtml(emolaNum)}" inputmode="numeric">
+      <label class="admin-label">Nome do beneficiário</label>
+      <input type="text" id="emola-name" class="admin-input" value="${escapeHtml(emolaName)}">
+      <button class="admin-btn green" onclick="savePaymentSettings()">
+        <i class="fas fa-save"></i> Salvar e-Mola
+      </button>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card-title"><i class="fab fa-whatsapp"></i> WhatsApp de Suporte</div>
+      <input type="tel" id="wa-number" class="admin-input" value="${escapeHtml(waNum)}" inputmode="numeric" placeholder="258840000000">
+      <button class="admin-btn green" onclick="saveWhatsApp()">
+        <i class="fas fa-save"></i> Actualizar WhatsApp
+      </button>
+    </div>
+
+    <div class="admin-card" style="border:1px solid rgba(245,158,11,0.4);">
+      <div class="admin-card-title"><i class="fas fa-crown" style="color:#f59e0b;"></i> Editar Planos VIP</div>
+      <p style="font-size:.78rem;color:rgba(255,255,255,0.5);margin-bottom:1rem;">Alterações têm efeito imediato para todos os utilizadores.</p>
+      <div style="overflow-x:auto;">
+        <table class="vip-editable-table">
+          <thead>
+            <tr>
+              <th>Nível</th>
+              <th>Nome</th>
+              <th>Invest. (MT)</th>
+              <th>Renda/dia (MT)</th>
+              <th>Dias</th>
+              <th>Emoji</th>
+              <th>Imagem</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${plans.filter(p=>p.level>0).map(p => `
+              <tr>
+                <td style="font-weight:800;color:#6366f1;">${p.level}</td>
+                <td><input type="text" id="vip-name-${p.level}" value="${escapeHtml(p.name)}"></td>
+                <td><input type="number" id="vip-cost-${p.level}" value="${p.unlockCost}" step="any" min="0"></td>
+                <td><input type="number" id="vip-profit-${p.level}" value="${p.dailyProfit}" step="any" min="0"></td>
+                <td><input type="number" id="vip-days-${p.level}" value="${p.days}" min="1"></td>
+                <td><input type="text" id="vip-emoji-${p.level}" value="${p.emoji}" style="width:55px;text-align:center;"></td>
+                <td>
+                  <input type="text" id="vip-img-${p.level}" value="${escapeHtml(p.image||'')}" style="width:110px;" placeholder="URL">
+                  <button class="admin-btn sm" style="background:#1e293b;border:1px solid rgba(255,255,255,0.15);margin-top:.25rem;" onclick="uploadVipImg(${p.level})">
+                    <i class="fas fa-upload"></i>
+                  </button>
+                  <input type="file" id="vip-img-file-${p.level}" style="display:none;" accept="image/*" onchange="handleVipImgUpload(${p.level}, this)">
+                </td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <button class="admin-btn gold" onclick="saveVIPPlansAdmin()" style="margin-top:1rem;">
+        <i class="fas fa-save"></i> Guardar Todos os Planos VIP
+      </button>
+    </div>`;
+}
+
+function uploadVipImg(level) {
+  document.getElementById(`vip-img-file-${level}`)?.click();
+}
+
+function handleVipImgUpload(level, input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) { toast('Imagem demasiado grande (máx. 2MB)', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    const imgInput = document.getElementById(`vip-img-${level}`);
+    if (imgInput) imgInput.value = e.target.result;
+    toast(`Imagem carregada para nível ${level}`, 'info');
+  };
+  reader.readAsDataURL(file);
+}
+
+async function savePaymentSettings() {
+  const num = (document.getElementById('emola-number')?.value||'').replace(/\D/g,'');
+  const name = (document.getElementById('emola-name')?.value||'').trim();
+  if (num.length < 9) { toast('Número e-Mola inválido', 'error'); return; }
+  if (!name) { toast('Nome inválido', 'error'); return; }
+  await setEmolaNumber(num);
+  await setEmolaName(name);
+  writeAuditLog(currentAdmin?.id, null, 'update_payment_settings', { emolaNumber: num });
+  toast('✅ Dados de pagamento actualizados!', 'success');
+}
+
+async function saveDiscount() {
+  const val = parseFloat(document.getElementById('discount-percent')?.value);
+  if (isNaN(val) || val < 0 || val > 100) { toast('Percentagem inválida (0-100)', 'error'); return; }
+  await setWithdrawDiscount(val);
+  writeAuditLog(currentAdmin?.id, null, 'update_withdraw_discount', { pct: val });
+  toast(`✅ Taxa de levantamento: ${val}%`, 'success');
+}
+
+async function saveWithdrawHours() {
+  const start = parseInt(document.getElementById('wh-start')?.value);
+  const end = parseInt(document.getElementById('wh-end')?.value);
+  if (isNaN(start)||isNaN(end)||start<0||start>23||end<0||end>23) { toast('Horário inválido', 'error'); return; }
+  await setWithdrawHours(start, end);
+  writeAuditLog(currentAdmin?.id, null, 'update_withdraw_hours', { start, end });
+  toast(`✅ Horário: ${start}h — ${end}h`, 'success');
+}
+
+async function saveWhatsApp() {
+  const num = (document.getElementById('wa-number')?.value||'').replace(/\D/g,'');
+  if (num.length < 9) { toast('Número inválido', 'error'); return; }
+  await setPlatformConfig('whatsapp_number', num);
+  writeAuditLog(currentAdmin?.id, null, 'update_whatsapp', { number: num });
+  toast('✅ WhatsApp de suporte actualizado', 'success');
+}
+
+async function saveVIPPlansAdmin() {
+  const plans = getVIPPlans();
+  let hasError = false;
+  for (const p of plans) {
+    if (p.level === 0) continue;
+    const name = document.getElementById(`vip-name-${p.level}`)?.value||'';
+    const cost = parseFloat(document.getElementById(`vip-cost-${p.level}`)?.value||0);
+    const profit = parseFloat(document.getElementById(`vip-profit-${p.level}`)?.value||0);
+    const days = parseInt(document.getElementById(`vip-days-${p.level}`)?.value||30);
+    if (!name || isNaN(cost) || isNaN(profit) || isNaN(days) || cost <= 0 || profit <= 0 || days <= 0) {
+      toast(`Valores inválidos no nível ${p.level}`, 'error');
+      hasError = true;
+      break;
+    }
+    p.name = name;
+    p.unlockCost = cost;
+    p.dailyProfit = profit;
+    p.days = days;
+    p.emoji = document.getElementById(`vip-emoji-${p.level}`)?.value || p.emoji;
+    p.image = document.getElementById(`vip-img-${p.level}`)?.value || p.image;
+    p.totalProfit = profit * days;
+    p.rate = `${((profit/cost)*100).toFixed(1)}%/dia`;
+  }
+  if (!hasError) {
+    await saveVIPPlans(plans);
+    writeAuditLog(currentAdmin?.id, null, 'update_vip_plans', { levels: plans.map(p=>p.level) });
+    toast('✅ Planos VIP guardados com sucesso!', 'success');
+    renderAdminPanel();
+  }
+}
+
+// --- Audit Logs ---
+async function renderAdminAuditLogs() {
+  const allLogs = await getAuditLogs();
+  const logs = allLogs.slice(0, 100);
+  return `
+    <div class="admin-card">
+      <div class="admin-card-title"><i class="fas fa-clipboard-list"></i> Logs de Auditoria (últimos ${logs.length})</div>
+      <p style="font-size:.75rem;color:rgba(255,255,255,0.4);margin-bottom:1rem;">Registos imutáveis de todas as acções na plataforma.</p>
+      ${logs.length === 0 ? '<div class="admin-empty">Nenhum registo ainda.</div>' :
+        logs.map(log => `
+          <div class="admin-tx-row" style="flex-direction:column;align-items:flex-start;">
+            <div style="display:flex;justify-content:space-between;width:100%;margin-bottom:.2rem;">
+              <strong style="color:#6366f1;">${escapeHtml(log.action)}</strong>
+              <span style="color:rgba(255,255,255,0.3);font-size:.7rem;">${new Date(log.createdAt).toLocaleString('pt-MZ')}</span>
+            </div>
+            <div style="color:rgba(255,255,255,0.5);">
+              ${log.details ? escapeHtml(JSON.stringify(log.details).substring(0, 120)) : ''}
+            </div>
+          </div>`).join('')}
+    </div>`;
+}
+
+// --- Administradores ---
+async function renderAdminAdmins() {
+  const admins = await getAdmins();
+  return `
+    <div class="admin-card">
+      <div class="admin-card-title"><i class="fas fa-user-shield"></i> Administradores (${admins.length})</div>
+      <button class="admin-btn purple" onclick="showAddAdminForm()" style="margin-bottom:1rem;">
+        <i class="fas fa-user-plus"></i> Adicionar Administrador
+      </button>
+      <div id="add-admin-form" style="display:none;background:#0f172a;border-radius:12px;padding:1rem;margin-bottom:1rem;border:1px solid rgba(99,102,241,0.3);">
+        <div class="admin-card-title">Novo Administrador</div>
+        <label class="admin-label">Nome</label>
+        <input type="text" id="new-admin-name" class="admin-input" placeholder="Nome completo">
+        <label class="admin-label">Telefone</label>
+        <input type="tel" id="new-admin-phone" class="admin-input" placeholder="841234567" inputmode="numeric">
+        <label class="admin-label">Senha (mínimo 8 caracteres)</label>
+        <input type="password" id="new-admin-pass" class="admin-input" placeholder="Senha segura">
+        <div style="display:flex;gap:.5rem;">
+          <button class="admin-btn green" onclick="submitAddAdmin()"><i class="fas fa-check"></i> Criar</button>
+          <button class="admin-btn" style="background:#1e293b;" onclick="document.getElementById('add-admin-form').style.display='none'">Cancelar</button>
+        </div>
+      </div>
+      ${admins.map(admin => `
+        <div class="admin-user-row" style="cursor:default;">
+          <div>
+            <div class="admin-user-name">${escapeHtml(admin.name)}</div>
+            <div class="admin-user-phone">+258 ${escapeHtml(admin.phone)} · ${admin.role==='super'?'Super Admin':'Admin'}</div>
+            ${admin.lastLoginAt ? `<div style="font-size:.7rem;color:rgba(255,255,255,0.3);">Último login: ${new Date(admin.lastLoginAt).toLocaleString('pt-MZ')}</div>` : ''}
+          </div>
+          <div>
+            ${admin.role !== 'super'
+              ? `<button class="admin-btn red sm" onclick="removeAdmin('${admin.id}')"><i class="fas fa-trash"></i></button>`
+              : `<span class="admin-pill">Super Admin</span>`}
+          </div>
+        </div>`).join('')}
+      <div class="admin-divider"></div>
+      <div style="background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.3);border-radius:12px;padding:1rem;">
+        <div style="font-size:.82rem;color:#f87171;font-weight:700;margin-bottom:.5rem;">⚠️ Zona de Perigo</div>
+        <button class="admin-btn red" onclick="selfDestruct()">
+          <i class="fas fa-skull-crossbones"></i> Autodestruir Plataforma
+        </button>
+        <p style="font-size:.7rem;color:rgba(255,255,255,0.35);margin-top:.5rem;text-align:center;">
+          Apaga TODOS os dados permanentemente. Acção irreversível.
+        </p>
+      </div>
+    </div>`;
+}
+
+function showAddAdminForm() {
+  const form = document.getElementById('add-admin-form');
+  if (form) form.style.display = form.style.display==='none'?'block':'none';
+}
+
+async function submitAddAdmin() {
+  const name = (document.getElementById('new-admin-name')?.value||'').trim();
+  const phone = (document.getElementById('new-admin-phone')?.value||'').replace(/\D/g,'');
+  const pass = document.getElementById('new-admin-pass')?.value||'';
+  if (!validateName(name)) { toast('Nome inválido', 'error'); return; }
+  if (!validatePhone(phone)) { toast('Telefone inválido', 'error'); return; }
+  if (pass.length < 8) { toast('Senha deve ter pelo menos 8 caracteres', 'error'); return; }
+  try {
+    await addAdmin(name, phone, pass, 'admin');
+    toast('✅ Administrador adicionado!', 'success');
+    renderAdminPanel();
+  } catch(err) {
+    toast(err.message, 'error');
+  }
+}
+
+async function removeAdmin(id) {
+  if (!confirm('Remover este administrador? Esta acção não pode ser desfeita.')) return;
+  try {
+    await deleteAdmin(id);
+    toast('Administrador removido.', 'info');
+    renderAdminPanel();
+  } catch(err) {
+    toast(err.message, 'error');
+  }
+}
+
+// --- Autodestruição ---
+async function selfDestruct() {
+  const confirm1 = confirm('⚠️ ATENÇÃO: Esta acção irá apagar TODOS os dados da plataforma permanentemente. Confirma?');
+  if (!confirm1) return;
+  const confirm2 = prompt('Escreva "DESTRUIR" para confirmar:');
+  if (confirm2 !== 'DESTRUIR') { toast('Acção cancelada.', 'info'); return; }
+  const password = prompt('Introduza a sua senha de super-administrador:');
+  if (!password) { toast('Acção cancelada.', 'info'); return; }
+  if (!currentAdmin || currentAdmin.role !== 'super') {
+    toast('Apenas o super-administrador pode executar esta acção.', 'error');
+    return;
+  }
+  const isValid = await verifyPassword(password, currentAdmin.passwordHash);
+  if (!isValid) { toast('Senha incorrecta. Acção cancelada.', 'error'); return; }
+
+  // Apagar todos os dados
+  const keysToRemove = [];
+  for (let i=0; i<localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (key && key.startsWith('htx_')) keysToRemove.push(key);
+  }
+  keysToRemove.forEach(k => localStorage.removeItem(k));
+  sessionStorage.clear();
+
+  state.setDirect('user', null);
+  state.setDirect('screen', 'home');
+  adminLoggedIn = false;
+  currentAdmin = null;
+  closeAdminPanel();
+
+  toast('💥 Plataforma destruída. A recarregar...', 'info');
+  setTimeout(() => location.reload(), 2000);
+}
+
+// =================================================================
+// SECÇÃO 15 — INICIALIZAÇÃO
+// =================================================================
+
+(async function init() {
+  // Recuperar sessão local imediatamente (sem rede)
+  const session = getSession();
+  if (session) {
+    const user = getUserByPhone(session.userId);
+    if (user && !user.isBlocked) {
+      state.setDirect('user', user);
+      localStorage.setItem('htx_user', JSON.stringify(user));
+    }
+  }
+
+  // Mostrar UI imediatamente com dados do localStorage
+  render();
+
+  // Sincronizar com Supabase em segundo plano (sem bloquear UI)
+  (async () => {
+    try {
+      if (!state.get('user')) {
+        // Sem sessão local — tentar auto-login via Supabase
+        const user = await tryAutoLogin();
+        if (user && !user.isBlocked) {
+          state.setDirect('user', user);
+          localStorage.setItem('htx_user', JSON.stringify(user));
+          render();
+        }
+      } else {
+        // Já tem sessão local — hidratar dados do Supabase silenciosamente
+        const u = state.get('user');
+        if (u && u.id && window.htxSync) {
+          const hydrated = await window.htxSync.hydrateUser({...u});
+          if (hydrated) {
+            saveUser(hydrated);
+            render();
+          }
+        }
+      }
+    } catch(e) { console.warn('init sync', e); }
+
+    // Carregar configurações e planos VIP do Supabase (em paralelo)
+    Promise.all([
+      loadPlatformConfig(),
+      loadVIPPlans()
+    ]).then(() => {
+      // Re-renderizar se a UI já estiver visível (config pode ter mudado)
+      if (state.get('user') || document.getElementById('app')?.innerHTML) render();
+    }).catch(e => console.warn('init config/vip load', e));
+
+    // Inicializar admins em segundo plano (só necessário no painel admin)
+    // (admins são carregados do Supabase quando o painel abre)
+  })();
+
+  // Renovar sessão automaticamente a cada 10 minutos
+  setInterval(() => {
+    const u = state.get('user');
+    if (u) refreshSession(u);
+  }, 10 * 60 * 1000);
+
+  // Activar Supabase Realtime para o utilizador com sessão
+  (function _bootstrapRealtime() {
+    const u = state.get('user');
+    if (u && u.id && window.htxRealtime) {
+      window.htxRealtime.subscribeUser(u.id);
+    }
+    // Patch state.set para detectar login/logout e gerir subscrições
+    const _origSet = state.set.bind(state);
+    state.set = function(k, v) {
+      if (k === 'user') {
+        if (v && v.id && window.htxRealtime) {
+          window.htxRealtime.subscribeUser(v.id);
+        } else if (!v && window.htxRealtime) {
+          window.htxRealtime.unsubscribeAll();
+        }
+      }
+      _origSet(k, v);
+    };
+  })();
+})();
+</script>
+</body>
+</html>
